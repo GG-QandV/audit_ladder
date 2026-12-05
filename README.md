@@ -11,7 +11,8 @@ The audit covers L0–L11, from goals and preconditions through tests and whole-
 | File | Purpose |
 | --- | --- |
 | [ladder-setup.md](ladder-setup.md) | One-time project setup and installation of the selected mode. |
-| [audit-ladder.md](audit-ladder.md) | Compact agent instruction, with graph-backed dependency checks in this source. |
+| [audit-ladder.md](audit-ladder.md) | Full runtime instruction with graph-backed dependency checks. |
+| [audit-ladder-lite.md](audit-ladder-lite.md) | Shorter runtime instruction using source tracing. |
 | [PAGE-SPEC.md](PAGE-SPEC.md) | Page content, file responsibilities and acceptance criteria. |
 
 ## Install once
@@ -20,7 +21,7 @@ Read `ladder-setup.md`, or ask your agent to apply it for the target project. Se
 
 Use GitNexus or similar when an appropriate graph is available and approved. Availability alone does not determine suitability. Consider project coverage, index freshness, purpose and query/resource cost. An alternative graph requires agreement on its use. A cloud agent with sufficient tools and resources can propose creating a GitNexus graph for a checkout/mirror, within the approved data and resource scope.
 
-When graph use is declined or unavailable, setup replaces the dependency section with repository search, language-aware references, source tracing, diff review and relevant tests. The installed graph-free instruction contains only that mode. Both modes retain L0–L11 and all bug classes, with dependency-coverage limits stated in reports.
+When graph use is declined or unavailable, setup installs `audit-ladder-lite.md`, which uses repository search, language-aware references, source tracing, diff review and relevant tests. The installed graph-free instruction contains only that mode. Both modes retain L0–L11 and all bug classes, with dependency-coverage limits stated in reports.
 
 An already configured project can integrate the selected instruction directly. Otherwise complete setup once. Routine audits reuse the saved choice. Reconfigure when the project/environment changes, an observed provider failure requires a decision, or the user requests it.
 
@@ -37,6 +38,21 @@ and remaining limits.
 ```
 
 Only the selected runtime needs to be loaded during recurring work. Keep setup outside the recurring audit context. Credentials and private project settings belong in the project's approved private configuration.
+
+## Context footprint
+
+The website compares the full and lite files by functionality, UTF-8 bytes and reference tokens. Setup is listed separately because it runs once. During recurring work, load the selected runtime file.
+
+Counts use the complete downloadable file, including Markdown, with `o200k_base` from `js-tiktoken@1.0.21`. Kilobytes use 1 KB = 1,000 bytes. Counts exclude project-specific additions, message framing, the audited artifact, tool outputs and generated reports. Other model tokenizers can produce different counts.
+
+Reproduce the measurements from the repository root in an environment with `js-tiktoken@1.0.21` installed.
+
+```bash
+npm install --no-save --package-lock=false js-tiktoken@1.0.21
+node scripts/context-sizes.cjs
+```
+
+The script outputs byte and token counts plus file hashes so the measurements can be tied to the exact content.
 
 ## Use and interpret results
 

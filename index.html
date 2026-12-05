@@ -41,6 +41,16 @@ code { font:.9em/1.6 ui-monospace,SFMono-Regular,Consolas,monospace; color:var(-
 pre { padding:22px; background:var(--panel); border:1px solid var(--line); border-radius:8px; overflow-x:auto; white-space:pre-wrap; }
 ul,ol { padding-left:22px; }
 li { margin-bottom:8px; }
+.table-scroll { overflow-x:auto; border:1px solid var(--line); border-radius:8px; margin:24px 0; }
+.table-scroll:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+table { width:100%; min-width:620px; border-collapse:collapse; text-align:left; }
+caption { text-align:left; padding:18px 22px; background:var(--panel); font-weight:600; }
+th,td { padding:15px 22px; border-top:1px solid var(--line); vertical-align:top; }
+thead th { background:var(--panel); }
+tbody th { font-weight:500; width:34%; }
+td { color:var(--muted); }
+.metric { color:var(--accent); font-family:ui-monospace,monospace; white-space:nowrap; }
+.table-note { color:var(--muted); font-size:.9rem; max-width:860px; }
 .files { list-style:none; padding:0; }
 .files li { padding:16px 0; border-bottom:1px solid var(--line); }
 .files a { font-family:ui-monospace,monospace; }
@@ -83,11 +93,33 @@ footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; 
 <p>Ladder checks L0–L11, from the goal and its source through capabilities, tools, inputs, environment, tests and the complete execution path. It checks each affected bug class and asks for evidence such as a source location, command output or test result.</p>
 <p>A completed checklist alone proves nothing. A passing result requires verification, with limitations stated explicitly.</p>
 </section>
+<section class="content" id="comparison" aria-labelledby="comparison-title">
+<h2 id="comparison-title">Functionality &amp; context footprint.</h2>
+<p>Choose the runtime instruction for your project. Both versions retain all 12 audit steps and nine bug classes.</p>
+<div class="table-scroll" role="region" aria-label="Full and lite audit comparison" tabindex="0">
+<table>
+<caption>Full and lite runtime instructions</caption>
+<thead><tr><th scope="col">Capability</th><th scope="col">Full audit<br><a href="./audit-ladder.md" download>audit-ladder.md</a></th><th scope="col">Lite audit<br><a href="./audit-ladder-lite.md" download>audit-ladder-lite.md</a></th></tr></thead>
+<tbody>
+<tr><th scope="row">L0–L11 audit steps</th><td>12 steps</td><td>12 steps</td></tr>
+<tr><th scope="row">Bug-class coverage</th><td>9 classes</td><td>9 classes</td></tr>
+<tr><th scope="row">Evidence, negative controls &amp; failure paths</th><td>Included</td><td>Included</td></tr>
+<tr><th scope="row">Dependency checks</th><td>Approved graph, with source confirmation</td><td>Repository search, language tools &amp; source tracing</td></tr>
+<tr><th scope="row">Rename &amp; changed-scope review</th><td>Graph or language-aware tools, plus diff and contract checks</td><td>Language-aware tools, reference search, diff and contract checks</td></tr>
+<tr><th scope="row">Saved setup decision</th><td>Reused across audits</td><td>Reused across audits</td></tr>
+<tr><th scope="row">UTF-8 file size</th><td class="metric" data-file="audit-ladder.md" data-metric="bytes" data-value="6772">6.772 KB</td><td class="metric" data-file="audit-ladder-lite.md" data-metric="bytes" data-value="6169">6.169 KB</td></tr>
+<tr><th scope="row">Reference context tokens</th><td class="metric" data-file="audit-ladder.md" data-metric="tokens" data-value="1302">1,302</td><td class="metric" data-file="audit-ladder-lite.md" data-metric="tokens" data-value="1188">1,188</td></tr>
+</tbody>
+</table>
+</div>
+<p><a href="./ladder-setup.md">One-time setup</a> occupies <span class="metric" data-file="ladder-setup.md" data-metric="bytes" data-value="3831">3.831 KB</span> and <span class="metric" data-file="ladder-setup.md" data-metric="tokens" data-value="731">731 reference tokens</span>. Load it during installation, then use the selected runtime instruction during work.</p>
+<p class="table-note">Measured from the complete downloadable UTF-8 files, including Markdown, using <code>o200k_base</code> with <code>js-tiktoken@1.0.21</code>. 1 KB = 1,000 bytes. Counts depend on the tokenizer. Project-specific configuration, message framing, audit inputs, tool results and reports add to the context used. <a href="https://github.com/GG-QandV/opencode-mcp/blob/main/scripts/context-sizes.cjs">Reproduce the measurements</a>.</p>
+</section>
 <section class="content" id="install" aria-labelledby="install-title">
 <h2 id="install-title">Set up once. Audit during work.</h2>
 <div class="columns">
 <div><h3>Choose and install</h3>
-<p>Give <code>ladder-setup.md</code> and <code>audit-ladder.md</code> to your agent. Setup records one project-level decision about tools and installs the selected runtime instruction in your agent rules or workflow.</p>
+<p>Give <code>ladder-setup.md</code> and the selected audit file to your agent. Setup records one project-level decision about tools and installs the selected runtime instruction in your agent rules or workflow.</p>
 <p>For an already configured project, integrate the selected Ladder instruction directly into <code>AGENTS.md</code>, <code>CLAUDE.md</code>, or the appropriate orchestrator/worker stage.</p></div>
 <div><h3>Apply before the handoff</h3>
 <p>After drafting a multi-step spec, instruction or agent task, apply the installed Ladder. For executable changes, check preconditions before consequential steps. Resolve findings within the authorized scope, then recheck the affected items.</p>
@@ -106,7 +138,7 @@ and affected scope. Report evidence, fixes and limitations.</code></pre>
 <p>You can use GitNexus or similar. During setup, assess project coverage, freshness, purpose and resource cost, then agree on its use once. A cloud agent with sufficient tools and resources can propose creating a graph for a checkout or repository mirror.</p>
 <p>Run <a href="https://github.com/abhigyanpatwari/GitNexus">GitNexus</a> without its GUI to keep the setup lightweight. Graph analysis supports dependency checks alongside tests for logic, contracts and termination.</p></div>
 <div><h3>With source tracing</h3>
-<p>If graph use is declined or unavailable, setup produces a shorter runtime instruction. Repository search, language-aware references, source inspection and diff review replace graph operations.</p>
+<p>If graph use is declined or unavailable, setup installs the shorter <code>audit-ladder-lite.md</code> instruction. Repository search, language-aware references, source inspection and diff review replace graph operations.</p>
 <p>Both modes retain L0–L11 and bug-class coverage. Reports state unresolved dependencies and other verification limits.</p></div>
 </div>
 </section>
@@ -114,7 +146,8 @@ and affected scope. Report evidence, fixes and limitations.</code></pre>
 <h2 id="files-title">Instructions for people and agents.</h2>
 <ul class="files">
 <li><a href="./ladder-setup.md">ladder-setup.md</a><span>One-time tool selection, saved configuration and installation.</span></li>
-<li><a href="./audit-ladder.md">audit-ladder.md</a><span>The compact runtime source. Setup installs the approved graph-backed or graph-free version.</span></li>
+<li><a href="./audit-ladder.md">audit-ladder.md</a><span>Full runtime instruction with graph-backed dependency checks.</span></li>
+<li><a href="./audit-ladder-lite.md">audit-ladder-lite.md</a><span>Shorter runtime instruction with repository search and source tracing.</span></li>
 <li><a href="https://github.com/GG-QandV/opencode-mcp/blob/main/README.md">README.md</a><span>Usage, integration examples and interpretation of audit results.</span></li>
 <li><a href="./PAGE-SPEC.md">PAGE-SPEC.md</a><span>Page requirements, file responsibilities and acceptance criteria.</span></li>
 </ul>
