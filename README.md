@@ -54,6 +54,30 @@ node scripts/context-sizes.cjs
 
 The script outputs byte and token counts plus file hashes so the measurements can be tied to the exact content.
 
+## Dependency work and token usage
+
+The full instruction delegates structural dependency analysis to GitNexus or another approved graph. GitNexus indexes code locally without an LLM. Its structural indexing and traversal use zero LLM tokens. Optional remote embeddings, wiki generation and AI chat use the configured providers. Other graphs can have their own model-backed indexing or query costs. See the [GitNexus privacy description](https://github.com/abhigyanpatwari/GitNexus#security-and-privacy).
+
+The lite instruction uses local repository search, language tools, source inspection and Git. Those local operations also use zero LLM tokens. The agent's tool calls, reading returned evidence and producing reasoning/reports contribute to model usage in either mode.
+
+| Graph operation | Replacement in the lite instruction |
+| --- | --- |
+| Upstream impact and callers | Find definitions and references, follow callers and imports/exports through source. |
+| Symbol context and dependency paths | Trace entry points, calls, configuration, generated registrations and shared state. |
+| Semantic rename | Language-aware rename, old-name/reference search and real-consumer contract checks. |
+| Changed-scope analysis | Inspect the diff, trace affected callers and run relevant boundary checks. |
+
+A small dependency-inspection pass can be budgeted using the following illustrative assumptions. These are planning estimates based on retrieval volume. They are separate from the measured instruction-file counts.
+
+| Input component | Full with an existing GitNexus structural index | Lite source tracing |
+| --- | --- | --- |
+| Retrieved results and source excerpts | About 1,000–2,000 tokens | About 2,000–8,000 tokens |
+| Instruction plus retrieved evidence | About 2,302–3,302 tokens | About 3,188–9,188 tokens |
+
+Assume one changed symbol and one inspection pass. The full estimate uses a 500–1,000-token graph result plus two excerpts of 250–500 tokens each. Lite uses a 200–500-token search result plus 4–10 excerpts of 450–750 tokens each. These ranges describe assumed input text using the same reference-token scale as the instruction sizes. Reusing existing context reduces fresh retrieval. A broader scope or retries increase it.
+
+Tool schemas, prompts, tool-call arguments, generated reasoning and reports add to usage. Repeated turns may bill earlier context again, subject to provider caching. A live run is required to measure total cost. The two modes have different dependency-coverage limits, which remain explicit in audit reports.
+
 ## Use and interpret results
 
 Ask the agent to draft the artifact and apply Ladder before handing it off. For executable work, verify preconditions before consequential steps. Review the report for scope, L0–L11 status, affected bug classes, evidence, fixes and limitations.

@@ -32,3 +32,6 @@ Help a person or their agent understand when to apply Ladder, install it once fo
 - Responsive layout, visible keyboard focus, readable contrast and a descriptive document title.
 
 - Context figures must match the downloadable files. Reproduce with `scripts/context-sizes.cjs` using `js-tiktoken@1.0.21` and `o200k_base`.
+
+- Show how each graph operation maps to lite source tracing. Distinguish zero-token local computation, measured instruction size, newly retrieved input and total billed model usage.
+- Label running-token budgets as planning estimates, state the retrieval-volume assumptions and separate optional model-backed graph costs.
