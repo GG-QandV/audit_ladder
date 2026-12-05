@@ -79,7 +79,8 @@ footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; 
 <h1>Audit specs, instructions &amp; agent workflows.</h1>
 <p class="lead">The “ladder” check rule is a mini-audit that helps identify bugs in agent and orchestrator workflows when creating assignments, instructions, tasks and similar materials.</p>
 <p>After an agent drafts an architecture document, a specification, or instructions for a subagent or worker, run the check by applying <code>audit-ladder.md</code>.</p>
-<div class="actions"><a class="button primary" href="./ladder-setup.md" download>Get setup instruction</a><a class="button" href="./audit-ladder.md" download>Get audit instruction</a></div>
+<p class="canon-note"><code>audit-ladder.md</code> is the compressed runtime version of the <a href="./audit-ladder-canon.md" download>canon</a>. The canon costs 622 extra tokens (1,924 vs 1,302 with o200k_base) — if that is irrelevant to your budget, use the canon.</p>
+<div class="actions"><a class="button primary" href="./ladder-setup.md" download>Get setup instruction</a><a class="button" href="./audit-ladder.md" download>Get audit instruction</a><a class="button" href="./audit-ladder-canon.md" download>Get canon instruction</a></div>
 </div>
 <aside class="example" aria-label="Example audit finding">
 <h2>An example finding</h2>
@@ -155,7 +156,8 @@ and affected scope. Report evidence, fixes and limitations.</code></pre>
 <h2 id="files-title">Instructions for people and agents.</h2>
 <ul class="files">
 <li><a href="./ladder-setup.md">ladder-setup.md</a><span>One-time tool selection, saved configuration and installation.</span></li>
-<li><a href="./audit-ladder.md">audit-ladder.md</a><span>Full runtime instruction with graph-backed dependency checks.</span></li>
+<li><a href="./audit-ladder-canon.md">audit-ladder-canon.md</a><span>Canon — the full universal guide. Prefer it when context budget allows.</span></li>
+<li><a href="./audit-ladder.md">audit-ladder.md</a><span>Full runtime instruction with graph-backed dependency checks. Compressed version of the canon.</span></li>
 <li><a href="./audit-ladder-lite.md">audit-ladder-lite.md</a><span>Shorter runtime instruction with repository search and source tracing.</span></li>
 <li><a href="https://github.com/GG-QandV/opencode-mcp/blob/main/README.md">README.md</a><span>Usage, integration examples and interpretation of audit results.</span></li>
 <li><a href="./PAGE-SPEC.md">PAGE-SPEC.md</a><span>Page requirements, file responsibilities and acceptance criteria.</span></li>

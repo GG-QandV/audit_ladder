@@ -11,9 +11,12 @@ The audit covers L0–L11, from goals and preconditions through tests and whole-
 | File | Purpose |
 | --- | --- |
 | [ladder-setup.md](ladder-setup.md) | One-time project setup and installation of the selected mode. |
-| [audit-ladder.md](audit-ladder.md) | Full runtime instruction with graph-backed dependency checks. |
+| [audit-ladder-canon.md](audit-ladder-canon.md) | Canon — the full universal guide. Prefer it when context budget allows. |
+| [audit-ladder.md](audit-ladder.md) | Full runtime instruction with graph-backed dependency checks. Compressed version of the canon. |
 | [audit-ladder-lite.md](audit-ladder-lite.md) | Shorter runtime instruction using source tracing. |
 | [PAGE-SPEC.md](PAGE-SPEC.md) | Page content, file responsibilities and acceptance criteria. |
+
+`audit-ladder.md` is the compressed runtime version of the [canon](audit-ladder-canon.md). The canon costs 622 extra tokens (1,924 vs 1,302 with `o200k_base`) — if that is irrelevant to your budget, use the canon.
 
 ## Install once
 
