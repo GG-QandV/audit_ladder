@@ -1,0 +1,55 @@
+# opencode-mcp · Ladder audit
+
+Ladder is an evidence-backed mini-audit for multi-step specifications, instructions, agent/worker tasks, code changes and workflows. It helps find mistakes before an artifact is handed off or its instructions are executed. Apply `audit-ladder.md` after drafting a spec or worker task, and before executing a multi-step change.
+
+The audit covers L0–L11, from goals and preconditions through tests and whole-path reasoning. It checks logic, missing requirements, unintended dependencies, contracts, hangs, state/environment, silent failures, false check verdicts and publication leaks. A pass requires evidence for each applicable check.
+
+[Website](https://gg-qandv.github.io/opencode-mcp/) · [Feedback and bug reports](https://github.com/GG-QandV/opencode-mcp/issues)
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| [ladder-setup.md](ladder-setup.md) | One-time project setup and installation of the selected mode. |
+| [audit-ladder.md](audit-ladder.md) | Compact agent instruction, with graph-backed dependency checks in this source. |
+| [PAGE-SPEC.md](PAGE-SPEC.md) | Page content, file responsibilities and acceptance criteria. |
+
+## Install once
+
+Read `ladder-setup.md`, or ask your agent to apply it for the target project. Setup chooses an approved graph or a graph-free audit, records the decision and installs the runtime instruction in the project's rule/workflow structure.
+
+Use GitNexus or similar when an appropriate graph is available and approved. Availability alone does not determine suitability. Consider project coverage, index freshness, purpose and query/resource cost. An alternative graph requires agreement on its use. A cloud agent with sufficient tools and resources can propose creating a GitNexus graph for a checkout/mirror, within the approved data and resource scope.
+
+When graph use is declined or unavailable, setup replaces the dependency section with repository search, language-aware references, source tracing, diff review and relevant tests. The installed graph-free instruction contains only that mode. Both modes retain L0–L11 and all bug classes, with dependency-coverage limits stated in reports.
+
+An already configured project can integrate the selected instruction directly. Otherwise complete setup once. Routine audits reuse the saved choice. Reconfigure when the project/environment changes, an observed provider failure requires a decision, or the user requests it.
+
+## Integrate with your agent
+
+Install the selected runtime at `.ladder/audit-ladder.md`, or an equivalent path in your project. Add a reference to `AGENTS.md`, `CLAUDE.md` or the appropriate orchestrator/worker stage. Adapt the reference to your host's supported instruction-loading mechanism and verify that it is actually read.
+
+```markdown
+Before delivering a multi-step spec, plan, instruction, agent/worker task,
+or before executing a multi-step change, load `.ladder/audit-ladder.md`
+and apply it to the artifact and affected scope. Resolve confirmed findings
+within the authorized scope, then recheck affected items. Report evidence
+and remaining limits.
+```
+
+Only the selected runtime needs to be loaded during recurring work. Keep setup outside the recurring audit context. Credentials and private project settings belong in the project's approved private configuration.
+
+## Use and interpret results
+
+Ask the agent to draft the artifact and apply Ladder before handing it off. For executable work, verify preconditions before consequential steps. Review the report for scope, L0–L11 status, affected bug classes, evidence, fixes and limitations.
+
+For example, a worker instruction may omit what happens when its input is empty. A useful finding identifies the missing branch, cites the instruction and verifies the expected stop/retry behavior. Merely filling a checklist does not establish a pass.
+
+Graph analysis helps trace dependencies. It cannot prove logic, contracts or termination. Search can miss dynamic references too. Tests and safe negative controls supply evidence for their specific bug classes. Document-only audits must identify execution checks that remain unverified. Ladder provides a checking method, with results limited by the evidence and tools available.
+
+## Feedback
+
+When Ladder finds bugs in your specs, instructions, or tasks, please give the repository a star on GitHub. I’d also appreciate your comments, suggestions, and reports of any errors you find. [Open an issue](https://github.com/GG-QandV/opencode-mcp/issues).
+
+## Application information
+
+This repository also hosts the public homepage and privacy policy for opencode-mcp, a personal Google Workspace OAuth client operated by its owner. Application details are on the [homepage](https://gg-qandv.github.io/opencode-mcp/) and in the [privacy policy](https://gg-qandv.github.io/opencode-mcp/privacy.html).

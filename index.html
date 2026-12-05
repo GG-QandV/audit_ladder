@@ -3,20 +3,136 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>opencode-mcp — personal Google Workspace client</title>
+<meta name="description" content="Ladder is an evidence-backed mini-audit for specifications, agent instructions, code changes and workflows. Set up once, then audit before the handoff.">
+<title>Ladder audit · opencode-mcp</title>
 <style>
-  :root { color-scheme: light dark; }
-  body { font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; max-width: 720px; margin: 64px auto; padding: 0 20px; }
-  h1 { font-size: 1.6rem; margin-bottom: .25rem; }
-  .sub { opacity: .7; margin-top: 0; }
-  code { background: rgba(127,127,127,.15); padding: .1em .35em; border-radius: 4px; }
+:root { color-scheme: dark; --bg:#111916; --panel:#19241f; --ink:#f2f5ee; --muted:#b9c9bd; --line:#3d5045; --accent:#d2f792; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--ink); font:1rem/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; }
+a { color:var(--accent); text-underline-offset:.25em; }
+a:hover { color:white; }
+a:focus-visible { outline:3px solid var(--accent); outline-offset:5px; }
+.wrap { max-width:1100px; margin:auto; padding:0 28px; }
+header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; padding:26px 0; border-bottom:1px solid var(--line); }
+.brand { color:var(--ink); font-weight:650; text-decoration:none; }
+nav { display:flex; flex-wrap:wrap; gap:24px; }
+nav a { font-size:.9rem; }
+.hero { padding:78px 0 64px; display:grid; grid-template-columns:1.55fr 1fr; gap:64px; align-items:start; }
+.eyebrow { color:var(--accent); margin:0 0 16px; font-family:ui-monospace,monospace; }
+h1 { font-size:clamp(2.5rem,5.7vw,4.7rem); line-height:1.06; letter-spacing:-.055em; font-weight:600; margin:0 0 28px; }
+h2 { font-size:clamp(1.7rem,3vw,2.4rem); line-height:1.2; letter-spacing:-.035em; margin:0 0 20px; font-weight:600; }
+h3 { font-size:1.15rem; margin:0 0 12px; }
+p { margin:0 0 18px; }
+.lead { font-size:1.15rem; color:var(--muted); }
+.actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+.button { display:inline-block; padding:12px 20px; border:1px solid var(--line); border-radius:6px; font-weight:600; text-decoration:none; color:var(--ink); }
+.button.primary { color:var(--bg); background:var(--accent); border-color:var(--accent); }
+.button:hover { background:#2e4035; color:white; }
+.button.primary:hover { background:#e4ffb9; color:var(--bg); }
+.example { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:26px; margin-top:12px; }
+.example h2 { font:1rem ui-monospace,monospace; color:var(--accent); letter-spacing:0; }
+.example p { font-size:.95rem; }
+.example p:last-child { margin-bottom:0; color:var(--muted); }
+section.content { padding:44px 0; border-top:1px solid var(--line); }
+.columns { display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+.intro { max-width:780px; }
+code { font:.9em/1.6 ui-monospace,SFMono-Regular,Consolas,monospace; color:var(--accent); overflow-wrap:anywhere; }
+pre { padding:22px; background:var(--panel); border:1px solid var(--line); border-radius:8px; overflow-x:auto; white-space:pre-wrap; }
+ul,ol { padding-left:22px; }
+li { margin-bottom:8px; }
+.files { list-style:none; padding:0; }
+.files li { padding:16px 0; border-bottom:1px solid var(--line); }
+.files a { font-family:ui-monospace,monospace; }
+.files span { display:block; margin-top:4px; color:var(--muted); }
+.feedback { padding:30px; border-radius:10px; background:var(--panel); }
+.app { color:var(--muted); max-width:800px; }
+.app h2 { color:var(--ink); font-size:1.4rem; }
+footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; padding:26px 0 40px; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
+.skip { position:absolute; left:20px; top:-100px; background:var(--bg); padding:12px; }
+.skip:focus { top:10px; }
+@media (max-width:760px) { .hero,.columns { grid-template-columns:1fr; gap:24px; } .hero { padding:44px 0; } .wrap { padding:0 20px; } header { align-items:flex-start; } nav { gap:16px; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
 </style>
 </head>
 <body>
-  <h1>opencode-mcp</h1>
-  <p class="sub">A personal OAuth client for Google Workspace, used by its owner only.</p>
-  <p>This application connects a locally running assistant to the owner's own Google account (Gmail, Drive, Docs, Sheets, Slides, Calendar, Forms). It is not a public service, has no sign-up, and is not offered to third parties.</p>
-  <p>All authorization tokens are stored locally on the owner's machine. No data is sent anywhere except directly to Google APIs on the owner's behalf.</p>
-  <p><a href="./privacy.html">Privacy policy</a></p>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header>
+<a class="brand" href="./index.html">opencode-mcp / Ladder</a>
+<nav aria-label="Main navigation"><a href="#install">Installation</a><a href="#files">Files</a><a href="https://github.com/GG-QandV/opencode-mcp">GitHub</a><a href="./privacy.html">Privacy</a></nav>
+</header>
+<main id="main">
+<div class="hero">
+<div>
+<p class="eyebrow">Ladder audit</p>
+<h1>Audit specs, instructions &amp; agent workflows.</h1>
+<p class="lead">The “ladder” check rule is a mini-audit that helps identify bugs in agent and orchestrator workflows when creating assignments, instructions, tasks and similar materials.</p>
+<p>After an agent drafts an architecture document, a specification, or instructions for a subagent or worker, run the check by applying <code>audit-ladder.md</code>.</p>
+<div class="actions"><a class="button primary" href="./ladder-setup.md" download>Get setup instruction</a><a class="button" href="./audit-ladder.md" download>Get audit instruction</a></div>
+</div>
+<aside class="example" aria-label="Example audit finding">
+<h2>An example finding</h2>
+<p>A worker task says “read the input, generate a report, mark the job complete.”</p>
+<p><strong>L11 · Missing failure path</strong><br>What happens when the input is empty? Specify the stop or retry condition before the worker runs.</p>
+<p>A useful audit cites the instruction, checks the failure path, and reports what remains unverified.</p>
+</aside>
+</div>
+<section class="content intro" aria-labelledby="checks-title">
+<h2 id="checks-title">Follow the whole chain.</h2>
+<p>Ladder checks L0–L11, from the goal and its source through capabilities, tools, inputs, environment, tests and the complete execution path. It checks each affected bug class and asks for evidence such as a source location, command output or test result.</p>
+<p>A completed checklist alone proves nothing. A passing result requires verification, with limitations stated explicitly.</p>
+</section>
+<section class="content" id="install" aria-labelledby="install-title">
+<h2 id="install-title">Set up once. Audit during work.</h2>
+<div class="columns">
+<div><h3>Choose and install</h3>
+<p>Give <code>ladder-setup.md</code> and <code>audit-ladder.md</code> to your agent. Setup records one project-level decision about tools and installs the selected runtime instruction in your agent rules or workflow.</p>
+<p>For an already configured project, integrate the selected Ladder instruction directly into <code>AGENTS.md</code>, <code>CLAUDE.md</code>, or the appropriate orchestrator/worker stage.</p></div>
+<div><h3>Apply before the handoff</h3>
+<p>After drafting a multi-step spec, instruction or agent task, apply the installed Ladder. For executable changes, check preconditions before consequential steps. Resolve findings within the authorized scope, then recheck the affected items.</p>
+<p>Keep the setup outside recurring audit context. Reuse the saved decision until the project, environment or available tools change.</p></div>
+</div>
+<pre><code>Before delivering a multi-step spec, plan, instruction,
+agent/worker task, or executing a multi-step change,
+load .ladder/audit-ladder.md and apply it to the artifact
+and affected scope. Report evidence, fixes and limitations.</code></pre>
+<p>Adapt the path to your project and verify that your agent actually loads the instruction.</p>
+</section>
+<section class="content" aria-labelledby="graph-title">
+<h2 id="graph-title">Choose the dependency checks.</h2>
+<div class="columns">
+<div><h3>With an approved graph</h3>
+<p>You can use GitNexus or similar. During setup, assess project coverage, freshness, purpose and resource cost, then agree on its use once. A cloud agent with sufficient tools and resources can propose creating a graph for a checkout or repository mirror.</p>
+<p>Run <a href="https://github.com/abhigyanpatwari/GitNexus">GitNexus</a> without its GUI to keep the setup lightweight. Graph analysis supports dependency checks alongside tests for logic, contracts and termination.</p></div>
+<div><h3>With source tracing</h3>
+<p>If graph use is declined or unavailable, setup produces a shorter runtime instruction. Repository search, language-aware references, source inspection and diff review replace graph operations.</p>
+<p>Both modes retain L0–L11 and bug-class coverage. Reports state unresolved dependencies and other verification limits.</p></div>
+</div>
+</section>
+<section class="content" id="files" aria-labelledby="files-title">
+<h2 id="files-title">Instructions for people and agents.</h2>
+<ul class="files">
+<li><a href="./ladder-setup.md">ladder-setup.md</a><span>One-time tool selection, saved configuration and installation.</span></li>
+<li><a href="./audit-ladder.md">audit-ladder.md</a><span>The compact runtime source. Setup installs the approved graph-backed or graph-free version.</span></li>
+<li><a href="https://github.com/GG-QandV/opencode-mcp/blob/main/README.md">README.md</a><span>Usage, integration examples and interpretation of audit results.</span></li>
+<li><a href="./PAGE-SPEC.md">PAGE-SPEC.md</a><span>Page requirements, file responsibilities and acceptance criteria.</span></li>
+</ul>
+</section>
+<section class="content" aria-labelledby="feedback-title">
+<div class="feedback"><h2 id="feedback-title">Found a bug with Ladder?</h2>
+<p>When Ladder finds bugs in your specs, instructions, or tasks, please give the repository a star on GitHub. I’d also appreciate your comments, suggestions, and reports of any errors you find.</p>
+<div class="actions"><a class="button primary" href="https://github.com/GG-QandV/opencode-mcp">Star on GitHub</a><a class="button" href="https://github.com/GG-QandV/opencode-mcp/issues">Comments &amp; bug reports</a></div></div>
+</section>
+<section class="content app" aria-labelledby="app-title">
+<h2 id="app-title">About opencode-mcp</h2>
+<p>A personal OAuth client for Google Workspace, used by its owner only.</p>
+<p>This application connects a locally running assistant to the owner's own Google account (Gmail, Drive, Docs, Sheets, Slides, Calendar, Forms). It is not a public service, has no sign-up, and is not offered to third parties.</p>
+<p>All authorization tokens are stored locally on the owner's machine. No data is sent anywhere except directly to Google APIs on the owner's behalf.</p>
+<p><a href="./privacy.html">Privacy policy</a></p>
+</section>
+</main>
+<footer><span>opencode-mcp · Ladder audit</span><a href="https://github.com/GG-QandV/opencode-mcp">View repository</a></footer>
+</div>
 </body>
 </html>
