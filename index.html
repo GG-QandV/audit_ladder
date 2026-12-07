@@ -4,67 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Ladder is an evidence-backed mini-audit for specifications, agent instructions, code changes and workflows. Set up once, then audit before the handoff.">
-<title>Ladder audit · opencode-mcp</title>
+<title>Ladder audit</title>
 <style>
-:root { color-scheme: dark; --bg:#111916; --panel:#19241f; --ink:#f2f5ee; --muted:#b9c9bd; --line:#3d5045; --accent:#d2f792; }
-* { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
-body { margin:0; background:var(--bg); color:var(--ink); font:1rem/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; }
-a { color:var(--accent); text-underline-offset:.25em; }
-a:hover { color:white; }
-a:focus-visible { outline:3px solid var(--accent); outline-offset:5px; }
-.wrap { max-width:1100px; margin:auto; padding:0 28px; }
-header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; padding:26px 0; border-bottom:1px solid var(--line); }
-.brand { color:var(--ink); font-weight:650; text-decoration:none; }
-nav { display:flex; flex-wrap:wrap; gap:24px; }
-nav a { font-size:.9rem; }
-.languages { padding:16px 0; gap:12px 24px; }
-.languages [aria-current="page"] { color:var(--ink); font-weight:700; text-decoration-thickness:3px; }
-.hero { padding:78px 0 64px; display:grid; grid-template-columns:1.55fr 1fr; gap:64px; align-items:start; }
-.eyebrow { color:var(--accent); margin:0 0 16px; font-family:ui-monospace,monospace; }
-h1 { overflow-wrap:anywhere; font-size:clamp(2.5rem,5.7vw,4.7rem); line-height:1.06; letter-spacing:-.055em; font-weight:600; margin:0 0 28px; }
-h2 { font-size:clamp(1.7rem,3vw,2.4rem); line-height:1.2; letter-spacing:-.035em; margin:0 0 20px; font-weight:600; }
-h3 { font-size:1.15rem; margin:0 0 12px; }
-p { margin:0 0 18px; }
-.lead { font-size:1.15rem; color:var(--muted); }
-.actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
-.button { display:inline-block; padding:12px 20px; border:1px solid var(--line); border-radius:6px; font-weight:600; text-decoration:none; color:var(--ink); }
-.button.primary { color:var(--bg); background:var(--accent); border-color:var(--accent); }
-.button:hover { background:#2e4035; color:white; }
-.button.primary:hover { background:#e4ffb9; color:var(--bg); }
-.example { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:26px; margin-top:12px; }
-.example h2 { font:1rem ui-monospace,monospace; color:var(--accent); letter-spacing:0; }
-.example p { font-size:.95rem; }
-.example p:last-child { margin-bottom:0; color:var(--muted); }
-section.content { padding:44px 0; border-top:1px solid var(--line); }
-.columns { display:grid; grid-template-columns:1fr 1fr; gap:48px; }
-.intro { max-width:780px; }
-code { font:.9em/1.6 ui-monospace,SFMono-Regular,Consolas,monospace; color:var(--accent); overflow-wrap:anywhere; }
-pre { padding:22px; background:var(--panel); border:1px solid var(--line); border-radius:8px; overflow-x:auto; white-space:pre-wrap; }
-ul,ol { padding-left:22px; }
-li { margin-bottom:8px; }
-.table-scroll { overflow-x:auto; border:1px solid var(--line); border-radius:8px; margin:24px 0; }
-.table-scroll:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
-table { width:100%; min-width:620px; border-collapse:collapse; text-align:left; }
-caption { text-align:left; padding:18px 22px; background:var(--panel); font-weight:600; }
-th,td { padding:15px 22px; border-top:1px solid var(--line); vertical-align:top; }
-thead th { background:var(--panel); }
-tbody th { font-weight:500; width:34%; }
-td { color:var(--muted); }
-.metric { color:var(--accent); font-family:ui-monospace,monospace; white-space:nowrap; }
-.table-note { color:var(--muted); font-size:.9rem; max-width:860px; }
-.files { list-style:none; padding:0; }
-.files li { padding:16px 0; border-bottom:1px solid var(--line); }
-.files a { font-family:ui-monospace,monospace; }
-.files span { display:block; margin-top:4px; color:var(--muted); }
-.feedback { padding:30px; border-radius:10px; background:var(--panel); }
-.app { color:var(--muted); max-width:800px; }
-.app h2 { color:var(--ink); font-size:1.4rem; }
-footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; padding:26px 0 40px; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
-.skip { position:absolute; left:20px; top:-100px; background:var(--bg); padding:12px; }
-.skip:focus { top:10px; }
-@media (max-width:760px) { .hero,.columns { grid-template-columns:1fr; gap:24px; } .hero { padding:44px 0; } .wrap { padding:0 20px; } header { align-items:flex-start; } nav { gap:16px; } }
-@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+:root {color-scheme:light;--bg:#c9d2dc;--sheet:#e3e8ef;--panel:#f2f5f9;--ink:#20242b;--muted:#4b5563;--line:#bbc5d2;--accent:#5947a8;--teal:#126660;--soft:#e1ddf1;--button-ink:#fff;--track:#d8dfe8;}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;}
+body:has(#theme-dark:checked){color-scheme:dark;--bg:#1b2430;--sheet:#222d3a;--panel:#2b3747;--ink:#f0f3f9;--muted:#c5cddd;--line:#627188;--accent:#cbbfff;--teal:#9eddd3;--soft:#3b3856;--button-ink:#222039;--track:#4a5667;}
+a{color:var(--accent);text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,.table-scroll:focus-visible{outline:3px solid var(--teal);outline-offset:5px}
+.wrap{max-width:1220px;margin:auto;padding:0 44px;background:var(--sheet);min-height:100vh}header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;padding:24px 0;border-bottom:1px solid var(--line)}.brand{font-weight:750;color:var(--ink);text-decoration:none;font-size:1.04rem}nav{display:flex;flex-wrap:wrap;gap:12px 22px}nav a{font-size:.9rem}.languages{padding:16px 0;gap:12px 24px}.languages [aria-current=page]{color:var(--ink);font-weight:700;text-decoration-thickness:3px}.theme{border:0;padding:0;margin:0;display:flex;gap:12px;align-items:center;font-size:.88rem}.theme legend{float:left;margin-right:12px;color:var(--muted)}.theme label{display:flex;gap:5px;align-items:center;min-height:36px;cursor:pointer}.theme input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+.hero{padding:58px 0 42px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:52px;align-items:center}.hero>div{min-width:0}.eyebrow{font-size:.76rem;letter-spacing:.1em;color:var(--teal);font-weight:700;margin:0 0 14px}.hero h1{font-size:clamp(2.35rem,4.7vw,3.8rem);line-height:1.08;letter-spacing:-.045em;max-width:750px;margin:0 0 24px;font-weight:650}h1,h2,h3,p,li,summary{overflow-wrap:anywhere}h2{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.2;letter-spacing:-.025em;margin:0 0 18px;font-weight:650}h3{font-size:1.08rem;line-height:1.35;margin:0 0 12px}p{margin:0 0 16px}.lead{font-size:1.1rem;color:var(--muted)}.small,.table-note{font-size:.88rem;color:var(--muted)}.small{margin-top:20px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 16px}.button{display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:11px 17px;border:1px solid var(--accent);border-radius:8px;font:inherit;font-size:.9rem;font-weight:650;text-decoration:none;background:transparent;color:var(--accent);cursor:pointer;min-height:44px}.button.primary{background:var(--accent);color:var(--button-ink)}.button:hover{box-shadow:0 0 0 2px var(--soft)}.panel,.example,.feedback{background-color:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px}
+.flow{margin:0}.flow figcaption{font-weight:650;margin-bottom:18px}.flow ol{list-style:none;padding:0;margin:0;display:grid;gap:0;counter-reset:step}.flow li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;position:relative;padding:0 0 20px;counter-increment:step}.flow li:before{content:counter(step,decimal-leading-zero);font: .84rem ui-monospace,monospace;color:var(--teal);margin-top:3px}.flow li:not(:last-child):after{content:"↓";position:absolute;left:8px;bottom:0;color:var(--muted)}.flow li:last-child{padding-bottom:0;font-weight:650}.flow .small{margin:20px 0 0;font-size:.84rem}
+.content{padding:46px 0;border-top:1px solid var(--line)}.section-head{max-width:830px;margin-bottom:24px}.quick-layout,.columns,.cost-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}.quick-layout{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.quick-layout>*,.columns>*,.cost-layout>*{min-width:0}.prompt label{display:block;font-weight:650;margin-bottom:10px}.prompt textarea{display:block;width:100%;resize:vertical;min-height:240px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:16px;font: .94rem/1.6 system-ui,sans-serif}.prompt .actions{margin:14px 0 8px}.copy-only{display:none}.js .copy-only{display:inline-flex}.copy-status{font-size:.86rem;color:var(--teal);min-height:1.65em;margin:0}.quick-intro .button{margin:4px 0 20px}.quiet-rule{padding-top:16px;border-top:1px solid var(--line);margin-top:20px}
+.case-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px}.path-list{margin:16px 0 18px;display:grid;gap:12px}.path-list>div{padding:10px 0 10px 14px;border-left:3px solid var(--line)}.path-list>div:last-child{border-color:var(--teal)}.path-list dt{font-size:.85rem;color:var(--muted);margin-bottom:3px}.path-list dd{margin:0}.path-list code{color:var(--ink);font-size:.82rem;display:block}.caveat{border-left:3px solid var(--teal);padding-left:16px;color:var(--muted);font-size:.9rem;margin-top:22px}.case-grid details{margin-top:20px}.use-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.use-grid .panel{padding:22px}.use-grid p:last-child{margin:0}.use-grid .number{font: .82rem ui-monospace,monospace;color:var(--teal);display:block;margin-bottom:20px}.bar-chart{margin:22px 0}.bar-row{margin-bottom:18px}.bar-label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin-bottom:6px}.bar-label span:last-child{font-family:ui-monospace,monospace;font-size:.9rem}.bar-track{height:12px;background:var(--track);border-radius:3px;overflow:hidden}.bar-fill{height:100%;background:var(--accent)}.bar-row:last-child .bar-fill{background:var(--teal)}.cost-stack{list-style:none;padding:0;margin:18px 0;display:flex;flex-wrap:wrap;gap:8px}.cost-stack li{margin:0;display:flex;align-items:center;gap:8px}.cost-stack li:not(:first-child):before{content:"+";color:var(--muted)}.cost-stack span{background:var(--soft);padding:4px 9px;border-radius:4px;font-size:.88rem}.decision{padding:20px 0 0;border-top:1px solid var(--line);margin-top:20px}.decision ol{padding-left:22px;margin-bottom:0}
+summary{cursor:pointer;font-weight:650;color:var(--accent);padding:14px 0;min-height:44px}.technical{border-top:1px solid var(--line);padding:8px 0 24px}.technical>summary{font-size:1.08rem}.technical[open]>summary{margin-bottom:16px}.technical .content{padding:30px 0}.example{margin:24px 0}.example h2{font-size:1.25rem}.technical .hero-source{max-width:880px}.columns{gap:36px}code{font:.88em/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--accent);overflow-wrap:anywhere}pre{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:8px;white-space:pre-wrap;overflow-x:auto}ul,ol{padding-left:22px}li{margin-bottom:8px}.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:24px 0}table{width:100%;min-width:620px;border-collapse:collapse;text-align:left}caption{text-align:left;padding:18px 22px;background:var(--panel);font-weight:650}th,td{padding:14px 20px;border-top:1px solid var(--line);vertical-align:top}thead th{background:var(--panel)}tbody th{font-weight:500;width:34%}td{color:var(--muted)}.metric{color:var(--accent);font-family:ui-monospace,monospace;white-space:nowrap}.files{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 32px}.files li{padding:16px 0;border-bottom:1px solid var(--line);min-width:0}.files a{font-family:ui-monospace,monospace}.files span{display:block;margin-top:4px;color:var(--muted)}.app{color:var(--muted);max-width:850px}.app h2{font-size:1.3rem;color:var(--ink)}footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:26px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}.skip{position:absolute;top:-150px;left:20px;background:var(--panel);padding:12px;z-index:5}.skip:focus{top:10px}
+@media(max-width:900px){.hero{gap:28px}.use-grid{grid-template-columns:1fr}.use-grid .panel{display:grid;grid-template-columns:30px 1fr;gap:0 12px}.use-grid .number{grid-row:span 2;margin-bottom:0}.quick-layout{grid-template-columns:1fr}.prompt textarea{min-height:190px}}
+@media(max-width:700px){.wrap{padding:0 20px}.hero{padding:36px 0;grid-template-columns:1fr;gap:28px}.hero h1{font-size:clamp(2.2rem,8vw,3rem)}header{gap:14px;padding:20px 0}.theme{flex-basis:100%}.theme label{min-height:44px}.case-grid,.cost-layout,.columns{grid-template-columns:1fr;gap:20px}.panel,.example,.feedback{padding:22px}.content{padding:34px 0}.files{grid-template-columns:1fr}.languages{gap:8px 20px}.languages a{min-height:36px;display:inline-flex;align-items:center}.section-head{margin-bottom:20px}.flow ol{gap:0}.actions .button{max-width:100%}.prompt textarea{min-height:280px}.theme legend{margin-right:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media(forced-colors:active){.panel,.example,.feedback{background-image:none}.bar-fill{background:CanvasText}.bar-track{border:1px solid CanvasText}}
+.content.app{max-width:none;padding:18px 0 16px;font-size:8px;line-height:1.2}.app h2{font-size:.92rem;margin:0 0 8px;letter-spacing:0}.app ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 20px;margin:0;padding:0;list-style:none}.app li{margin:0;padding:0;min-width:0}@media(max-width:700px){.app ul{grid-template-columns:1fr;gap:2px}.content.app{padding:16px 0}}
 </style>
 <link rel="canonical" href="https://gg-qandv.github.io/opencode-mcp/">
 <link rel="alternate" hreflang="en" href="https://gg-qandv.github.io/opencode-mcp/">
@@ -77,32 +32,51 @@ footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; 
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
 <header>
-<a class="brand" href="./">opencode-mcp / Ladder</a>
+<a class="brand" href="./">Ladder Audit</a>
 <nav aria-label="Main navigation"><a href="#install">Installation</a><a href="#files">Files</a><a href="https://github.com/GG-QandV/opencode-mcp">GitHub</a><a href="./privacy.html">Privacy</a></nav>
+<fieldset class="theme"><legend>Appearance</legend><label><input id="theme-light" type="radio" name="theme" value="light" checked>Light</label><label><input id="theme-dark" type="radio" name="theme" value="dark">Dark</label></fieldset>
 </header><nav class="languages" aria-label="Language"><a href="./" lang="en" hreflang="en" aria-current="page">English</a><a href="./uk/" lang="uk" hreflang="uk">Українська</a><a href="./ru/" lang="ru" hreflang="ru">Русский</a><a href="./pl/" lang="pl" hreflang="pl">Polski</a></nav>
 <main id="main">
-<div class="hero">
-<div>
-<p class="eyebrow">Ladder audit</p>
-<h1>Audit specs, instructions &amp; agent workflows.</h1>
+<div class="hero"><div><p class="eyebrow">BEFORE YOU PRESS RUN</p><h1>Check the task.<br>Then let the agent work.</h1><p class="lead">Find missing requirements, fragile dependencies and failure paths in specs, instructions and multi-step tasks. Ask for evidence before the handoff.</p><div class="actions"><a class="button primary" href="#quick-start">Try it on your task</a><a class="button" href="#cost">See the result & cost</a></div><p class="small">An open audit method · 12 steps · 9 bug classes</p></div><figure class="flow panel"><figcaption>From draft to a verified handoff</figcaption><ol><li>Draft task</li><li>Ladder audit</li><li>Fix findings, if any</li><li>Check affected points</li><li>Execute, or stop</li></ol><p class="small">Proceed only when readiness is supported by evidence. Unresolved findings or missing evidence mean stop and report to the owner. There is no automatic retry loop.</p></figure></div><section class="content" id="quick-start" aria-labelledby="quick-title"><div class="quick-layout"><div class="quick-intro"><p class="eyebrow">01 / LET YOUR AGENT READ IT</p><h2 id="quick-title">Start without studying the manual.</h2><p>Attach Canon and your task to your agent. Paste this message; no project installation is needed for a first try.</p><a class="button primary" href="./audit-ladder-canon.md" download>Download Canon</a><p class="table-note">Canon and linked instructions are in English. Your agent can review a task in your language. A copied prompt alone does not establish that an audit was performed.</p><p class="quiet-rule">Setting up recurring audits? <a href="#install">Install once for your project</a></p></div><div class="panel prompt"><label for="quick-prompt">Message for your agent</label><textarea id="quick-prompt" readonly spellcheck="false" rows="8">Read the attached Ladder Canon and use it to audit the task below. Do not execute the task yet. Correct confirmed shortcomings in its text while preserving the original goal and constraints. Use available sources and clearly mark anything you cannot verify. Return the revised task, important corrections and remaining limitations.
+
+Task: [paste your task here]</textarea><div class="actions"><button class="button copy-only" type="button" data-copy="quick-prompt" data-copied="Copied. Add your task before sending." data-fallback="Text selected. Press Ctrl/Cmd+C to copy.">Copy message</button></div><p id="copy-status" class="copy-status" role="status" aria-live="polite"></p></div></div></section><section class="content" id="case" aria-labelledby="case-title"><div class="section-head"><p class="eyebrow">02 / ONE DOCUMENTED CASE</p><h2 id="case-title">Six findings before implementation.</h2><p>An agent drafted a task to localize this landing page. The same model then audited its instruction against the repository sources. The audit recorded six groups of potential defects; four were rated high severity within that self-audit.</p></div><div class="case-grid"><div class="panel"><h3>A small path change. A different destination.</h3><dl class="path-list"><div><dt>File on the site</dt><dd><code>/opencode-mcp/audit-ladder.md</code></dd></div><div><dt>Original relative link from uk/</dt><dd><code>./audit-ladder.md → /opencode-mcp/uk/audit-ladder.md</code></dd></div><div><dt>Correct destination from uk/</dt><dd><code>../audit-ladder.md → /opencode-mcp/audit-ladder.md</code></dd></div></dl><p class="table-note">Copying a root page into a language folder changes how relative links resolve. The audit made the URL contract explicit before implementation.</p></div><div class="panel"><h3>The clarification had a cost.</h3><p>Task text: 1,858 → 11,406 bytes (about 6.14×). This measures document growth, not tokens, audit runtime or efficiency.</p><details><summary>What else did the audit identify?</summary><ul><li>Undefined privacy and translation boundaries</li><li>Missing repository-state and freshness gates</li><li>Insufficient protection of metric values and attributes</li><li>Checks that could report success without verifying the result</li><li>Unbounded server operations and incomplete cleanup</li></ul></details></div></div><p class="caveat">One same-model self-audit, not a controlled benchmark. Six recorded findings are not a detection rate, six production failures, or proof of savings.</p><a href="./examples/localization-case.md" hreflang="en">Read the case and evidence boundaries (English)</a></section><section class="content" id="when" aria-labelledby="when-title"><p class="eyebrow">03 / WHERE IT MAY HELP</p><h2 id="when-title">Use the depth your task deserves.</h2><div class="use-grid"><div class="panel"><span class="number">01</span><h3>Before delegation</h3><p>One unclear instruction can reach several workers. Check the task before distributing it.</p></div><div class="panel"><span class="number">02</span><h3>Before consequential actions</h3><p>Review preconditions, permissions, stop paths and recovery before migrations, publication or batch changes.</p></div><div class="panel"><span class="number">03</span><h3>When conditions multiply</h3><p>Trace versions, dependencies, formats and failure paths when individually plausible steps have to work together.</p></div></div><p class="caveat">For a simple, reversible action, a full audit may cost more than it adds. You decide the appropriate depth; Ladder does not establish a universal return on investment.</p></section><section class="content" id="cost" aria-labelledby="cost-title"><p class="eyebrow">04 / MAKE YOUR OWN TRADE-OFF</p><h2 id="cost-title">Is the check worth its context?</h2><div class="cost-layout"><div class="panel"><h3>Published instruction sizes</h3><p class="table-note">reference tokens</p><div class="bar-chart" role="group" aria-label="Published instruction sizes"><div class="bar-row"><div class="bar-label"><a href="./audit-ladder-lite.md" download>Lite</a><span lang="en">1,188</span></div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:61.746%"></div></div></div><div class="bar-row"><div class="bar-label"><a href="./audit-ladder.md" download>Full</a><span lang="en">1,302</span></div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:67.672%"></div></div></div><div class="bar-row"><div class="bar-label"><a href="./audit-ladder-canon.md" download>Canon</a><span lang="en">1,924</span></div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:100.000%"></div></div></div></div><p>Setup: 731 reference tokens, loaded once during installation.</p><p class="table-note">o200k_base · published baseline counts, not remeasured for this redesign. These are instruction sizes, not complete audit bills.</p></div><div class="panel"><h3>What a real run adds</h3><ul class="cost-stack"><li><span>Instruction</span></li><li><span>Task & context</span></li><li><span>Retrieved evidence</span></li><li><span>Answers & retries</span></li><li><span>Tool costs, if any</span></li></ul><p>Compare the expected value of avoided consequences with the additional cost of the audit. Token use, time and risk need a common basis before they can be combined. No universal break-even threshold has been measured.</p><div class="decision"><ol><li>What could an error in this task cost?</li><li>Which findings were actually confirmed?</li><li>What did the audit add to the normal workflow?</li></ol></div></div></div></section><section class="content" id="install" aria-labelledby="install-title">
+<h2 id="install-title">Set up once. Audit during work.</h2>
+<div class="columns">
+<div><h3>Choose and install</h3>
+<p>Give <code>ladder-setup.md</code> and the selected audit file to your agent. Setup records one project-level decision about tools and installs the selected runtime instruction in your agent rules or workflow.</p>
+<p>For an already configured project, integrate the selected Ladder instruction directly into <code>AGENTS.md</code>, <code>CLAUDE.md</code>, or the appropriate orchestrator/worker stage.</p></div>
+<div><h3>Apply before the handoff</h3>
+<p>After drafting a multi-step spec, instruction or agent task, apply the installed Ladder. For executable changes, check preconditions before consequential steps. Resolve findings within the authorized scope, then recheck the affected items.</p>
+<p>Keep the setup outside recurring audit context. Reuse the saved decision until the project, environment or available tools change.</p></div>
+</div>
+<pre><code lang="en">Before delivering a multi-step spec, plan, instruction,
+agent/worker task, or executing a multi-step change,
+load .ladder/audit-ladder.md and apply it to the artifact
+and affected scope. Report evidence, fixes and limitations.</code></pre>
+<p>Adapt the path to your project and verify that your agent actually loads the instruction.</p>
+</section><section class="content" aria-labelledby="feedback-title">
+<div class="feedback"><h2 id="feedback-title">Try it. Share what you find.</h2>
+<p>If Ladder helps you find a problem, star the repository and share the case: the original task, confirmed finding, correction, and costs when measured. Negative results and excessive audit overhead are useful feedback too.</p>
+<div class="actions"><a class="button primary" href="https://github.com/GG-QandV/opencode-mcp">Star on GitHub</a><a class="button" href="https://github.com/GG-QandV/opencode-mcp/issues">Comments &amp; bug reports</a></div></div>
+</section>
+<details class="technical" id="technical"><summary>Technical details: functionality, evidence budgets & integration</summary><div class="hero-source"><h2>What Ladder checks</h2>
+
+
 <p class="lead">The “ladder” check rule is a mini-audit that helps identify bugs in agent and orchestrator workflows when creating assignments, instructions, tasks and similar materials.</p>
 <p>After an agent drafts an architecture document, a specification, or instructions for a subagent or worker, run the check by applying <code>audit-ladder.md</code>.</p>
 <p class="canon-note"><code>audit-ladder.md</code> is the compressed runtime version of the <a href="./audit-ladder-canon.md" download>canon</a>. The canon costs 622 extra tokens (1,924 vs 1,302 with o200k_base) — if that is irrelevant to your budget, use the canon.</p>
 <div class="actions"><a class="button primary" href="./ladder-setup.md" download>Get setup instruction</a><a class="button" href="./audit-ladder.md" download>Get audit instruction</a><a class="button" href="./audit-ladder-canon.md" download>Get canon instruction</a></div>
-</div>
 <aside class="example" aria-label="Example audit finding">
 <h2>An example finding</h2>
 <p>A worker task says “read the input, generate a report, mark the job complete.”</p>
 <p><strong>L11 · Missing failure path</strong><br>What happens when the input is empty? Specify the stop or retry condition before the worker runs.</p>
 <p>A useful audit cites the instruction, checks the failure path, and reports what remains unverified.</p>
 </aside>
-</div>
-<section class="content intro" aria-labelledby="checks-title">
+</div><section class="content intro" aria-labelledby="checks-title">
 <h2 id="checks-title">Follow the whole chain.</h2>
 <p>Ladder checks L0–L11, from the goal and its source through capabilities, tools, inputs, environment, tests and the complete execution path. It checks each affected bug class and asks for evidence such as a source location, command output or test result.</p>
 <p>A completed checklist alone proves nothing. A passing result requires verification, with limitations stated explicitly.</p>
-</section>
-<section class="content" id="comparison" aria-labelledby="comparison-title">
+</section><section class="content" id="comparison" aria-labelledby="comparison-title">
 <h2 id="comparison-title">Functionality &amp; context footprint.</h2>
 <p>Choose the runtime instruction for your project. Both versions retain all 12 audit steps and nine bug classes.</p>
 <div class="table-scroll" role="region" aria-label="Full and lite audit comparison" tabindex="0">
@@ -132,24 +106,7 @@ footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; 
 <p class="table-note">The example totals cover one instruction plus newly retrieved evidence. Tool schemas, prompts, tool-call arguments, generated reasoning, reports and repeated-turn billing add to the model usage. A billable total depends on the provider, model, caching and number of turns. Actual audit costs require a measured run.</p>
 <p><a href="./ladder-setup.md">One-time setup</a> occupies <span class="metric" data-file="ladder-setup.md" data-metric="bytes" data-value="3831">3.831 KB</span> and <span class="metric" data-file="ladder-setup.md" data-metric="tokens" data-value="731">731 reference tokens</span>. Load it during installation, then use the selected runtime instruction during work.</p>
 <p class="table-note">Measured from the complete downloadable UTF-8 files, including Markdown, using <code>o200k_base</code> with <code>js-tiktoken@1.0.21</code>. 1 KB = 1,000 bytes. Counts depend on the tokenizer. Project-specific configuration, message framing, audit inputs, tool results and reports add to the context used. <a href="https://github.com/GG-QandV/opencode-mcp/blob/main/scripts/context-sizes.cjs">Reproduce the measurements</a>.</p>
-</section>
-<section class="content" id="install" aria-labelledby="install-title">
-<h2 id="install-title">Set up once. Audit during work.</h2>
-<div class="columns">
-<div><h3>Choose and install</h3>
-<p>Give <code>ladder-setup.md</code> and the selected audit file to your agent. Setup records one project-level decision about tools and installs the selected runtime instruction in your agent rules or workflow.</p>
-<p>For an already configured project, integrate the selected Ladder instruction directly into <code>AGENTS.md</code>, <code>CLAUDE.md</code>, or the appropriate orchestrator/worker stage.</p></div>
-<div><h3>Apply before the handoff</h3>
-<p>After drafting a multi-step spec, instruction or agent task, apply the installed Ladder. For executable changes, check preconditions before consequential steps. Resolve findings within the authorized scope, then recheck the affected items.</p>
-<p>Keep the setup outside recurring audit context. Reuse the saved decision until the project, environment or available tools change.</p></div>
-</div>
-<pre><code lang="en">Before delivering a multi-step spec, plan, instruction,
-agent/worker task, or executing a multi-step change,
-load .ladder/audit-ladder.md and apply it to the artifact
-and affected scope. Report evidence, fixes and limitations.</code></pre>
-<p>Adapt the path to your project and verify that your agent actually loads the instruction.</p>
-</section>
-<section class="content" aria-labelledby="graph-title">
+</section><section class="content" aria-labelledby="graph-title">
 <h2 id="graph-title">Choose the dependency checks.</h2>
 <div class="columns">
 <div><h3>With an approved graph</h3>
@@ -159,8 +116,7 @@ and affected scope. Report evidence, fixes and limitations.</code></pre>
 <p>If graph use is declined or unavailable, setup installs the shorter <code>audit-ladder-lite.md</code> instruction. Repository search, language-aware references, source inspection and diff review replace graph operations.</p>
 <p>Both modes retain L0–L11 and bug-class coverage. Reports state unresolved dependencies and other verification limits.</p></div>
 </div>
-</section>
-<section class="content" id="files" aria-labelledby="files-title">
+</section></details><section class="content" id="files" aria-labelledby="files-title">
 <h2 id="files-title">Instructions for people and agents.</h2>
 <ul class="files">
 <li><a href="./ladder-setup.md">ladder-setup.md</a><span>One-time tool selection, saved configuration and installation.</span></li>
@@ -170,21 +126,27 @@ and affected scope. Report evidence, fixes and limitations.</code></pre>
 <li><a href="https://github.com/GG-QandV/opencode-mcp/blob/main/README.md">README.md</a><span>Usage, integration examples and interpretation of audit results.</span></li>
 <li><a href="./PAGE-SPEC.md">PAGE-SPEC.md</a><span>Page requirements, file responsibilities and acceptance criteria.</span></li>
 </ul>
-</section>
-<section class="content" aria-labelledby="feedback-title">
-<div class="feedback"><h2 id="feedback-title">Found a bug with Ladder?</h2>
-<p>When Ladder finds bugs in your specs, instructions, or tasks, please give the repository a star on GitHub. I’d also appreciate your comments, suggestions, and reports of any errors you find.</p>
-<div class="actions"><a class="button primary" href="https://github.com/GG-QandV/opencode-mcp">Star on GitHub</a><a class="button" href="https://github.com/GG-QandV/opencode-mcp/issues">Comments &amp; bug reports</a></div></div>
-</section>
-<section class="content app" aria-labelledby="app-title">
-<h2 id="app-title">About opencode-mcp</h2>
-<p>A personal OAuth client for Google Workspace, used by its owner only.</p>
-<p>This application connects a locally running assistant to the owner's own Google account (Gmail, Drive, Docs, Sheets, Slides, Calendar, Forms). It is not a public service, has no sign-up, and is not offered to third parties.</p>
-<p>All authorization tokens are stored locally on the owner's machine. No data is sent anywhere except directly to Google APIs on the owner's behalf.</p>
-<p><a href="./privacy.html">Privacy policy</a></p>
-</section>
+</section><section class="content app" aria-labelledby="app-title"><h2 id="app-title">OAuth application</h2><ul><li>Personal Google Workspace OAuth client; owner use only.</li><li>Connects a local assistant to the owner’s Google account: Gmail, Drive, Docs, Sheets, Slides, Calendar and Forms.</li><li>Not a public service; no sign-up or third-party users.</li><li>Authorization tokens stay on the owner’s computer.</li><li>Data is sent only directly to Google APIs on the owner’s behalf.</li><li><a href="./privacy.html">Privacy policy</a></li></ul></section>
 </main>
-<footer><span>opencode-mcp · Ladder audit</span><a href="https://github.com/GG-QandV/opencode-mcp">View repository</a></footer>
+<footer><span>Ladder Audit</span><a href="https://github.com/GG-QandV/opencode-mcp">View repository</a></footer>
 </div>
+<script>
+// Progressive clipboard enhancement only. Reading, theme selection and navigation work without JavaScript.
+document.documentElement.classList.add('js');
+for (const button of document.querySelectorAll('[data-copy]')) {
+  button.addEventListener('click', async () => {
+    const field = document.getElementById(button.dataset.copy);
+    const status = document.getElementById('copy-status');
+    try {
+      if (!navigator.clipboard || !window.isSecureContext) throw new Error('manual-copy');
+      await navigator.clipboard.writeText(field.value);
+      status.textContent = button.dataset.copied;
+    } catch {
+      field.focus(); field.select();
+      status.textContent = button.dataset.fallback;
+    }
+  });
+}
+</script>
 </body>
 </html>

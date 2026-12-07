@@ -4,67 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Ladder — мініаудит специфікацій, інструкцій для агентів, змін коду та робочих процесів із підтвердженнями. Налаштуйте один раз і перевіряйте перед передаванням результату.">
-<title>Аудит Ladder · opencode-mcp</title>
+<title>Аудит Ladder</title>
 <style>
-:root { color-scheme: dark; --bg:#111916; --panel:#19241f; --ink:#f2f5ee; --muted:#b9c9bd; --line:#3d5045; --accent:#d2f792; }
-* { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
-body { margin:0; background:var(--bg); color:var(--ink); font:1rem/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; }
-a { color:var(--accent); text-underline-offset:.25em; }
-a:hover { color:white; }
-a:focus-visible { outline:3px solid var(--accent); outline-offset:5px; }
-.wrap { max-width:1100px; margin:auto; padding:0 28px; }
-header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; padding:26px 0; border-bottom:1px solid var(--line); }
-.brand { color:var(--ink); font-weight:650; text-decoration:none; }
-nav { display:flex; flex-wrap:wrap; gap:24px; }
-nav a { font-size:.9rem; }
-.languages { padding:16px 0; gap:12px 24px; }
-.languages [aria-current="page"] { color:var(--ink); font-weight:700; text-decoration-thickness:3px; }
-.hero { padding:78px 0 64px; display:grid; grid-template-columns:1.55fr 1fr; gap:64px; align-items:start; }
-.eyebrow { color:var(--accent); margin:0 0 16px; font-family:ui-monospace,monospace; }
-h1 { overflow-wrap:anywhere; font-size:clamp(2.5rem,5.7vw,4.7rem); line-height:1.06; letter-spacing:-.055em; font-weight:600; margin:0 0 28px; }
-h2 { font-size:clamp(1.7rem,3vw,2.4rem); line-height:1.2; letter-spacing:-.035em; margin:0 0 20px; font-weight:600; }
-h3 { font-size:1.15rem; margin:0 0 12px; }
-p { margin:0 0 18px; }
-.lead { font-size:1.15rem; color:var(--muted); }
-.actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
-.button { display:inline-block; padding:12px 20px; border:1px solid var(--line); border-radius:6px; font-weight:600; text-decoration:none; color:var(--ink); }
-.button.primary { color:var(--bg); background:var(--accent); border-color:var(--accent); }
-.button:hover { background:#2e4035; color:white; }
-.button.primary:hover { background:#e4ffb9; color:var(--bg); }
-.example { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:26px; margin-top:12px; }
-.example h2 { font:1rem ui-monospace,monospace; color:var(--accent); letter-spacing:0; }
-.example p { font-size:.95rem; }
-.example p:last-child { margin-bottom:0; color:var(--muted); }
-section.content { padding:44px 0; border-top:1px solid var(--line); }
-.columns { display:grid; grid-template-columns:1fr 1fr; gap:48px; }
-.intro { max-width:780px; }
-code { font:.9em/1.6 ui-monospace,SFMono-Regular,Consolas,monospace; color:var(--accent); overflow-wrap:anywhere; }
-pre { padding:22px; background:var(--panel); border:1px solid var(--line); border-radius:8px; overflow-x:auto; white-space:pre-wrap; }
-ul,ol { padding-left:22px; }
-li { margin-bottom:8px; }
-.table-scroll { overflow-x:auto; border:1px solid var(--line); border-radius:8px; margin:24px 0; }
-.table-scroll:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
-table { width:100%; min-width:620px; border-collapse:collapse; text-align:left; }
-caption { text-align:left; padding:18px 22px; background:var(--panel); font-weight:600; }
-th,td { padding:15px 22px; border-top:1px solid var(--line); vertical-align:top; }
-thead th { background:var(--panel); }
-tbody th { font-weight:500; width:34%; }
-td { color:var(--muted); }
-.metric { color:var(--accent); font-family:ui-monospace,monospace; white-space:nowrap; }
-.table-note { color:var(--muted); font-size:.9rem; max-width:860px; }
-.files { list-style:none; padding:0; }
-.files li { padding:16px 0; border-bottom:1px solid var(--line); }
-.files a { font-family:ui-monospace,monospace; }
-.files span { display:block; margin-top:4px; color:var(--muted); }
-.feedback { padding:30px; border-radius:10px; background:var(--panel); }
-.app { color:var(--muted); max-width:800px; }
-.app h2 { color:var(--ink); font-size:1.4rem; }
-footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; padding:26px 0 40px; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
-.skip { position:absolute; left:20px; top:-100px; background:var(--bg); padding:12px; }
-.skip:focus { top:10px; }
-@media (max-width:760px) { .hero,.columns { grid-template-columns:1fr; gap:24px; } .hero { padding:44px 0; } .wrap { padding:0 20px; } header { align-items:flex-start; } nav { gap:16px; } }
-@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+:root {color-scheme:light;--bg:#c9d2dc;--sheet:#e3e8ef;--panel:#f2f5f9;--ink:#20242b;--muted:#4b5563;--line:#bbc5d2;--accent:#5947a8;--teal:#126660;--soft:#e1ddf1;--button-ink:#fff;--track:#d8dfe8;}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;}
+body:has(#theme-dark:checked){color-scheme:dark;--bg:#1b2430;--sheet:#222d3a;--panel:#2b3747;--ink:#f0f3f9;--muted:#c5cddd;--line:#627188;--accent:#cbbfff;--teal:#9eddd3;--soft:#3b3856;--button-ink:#222039;--track:#4a5667;}
+a{color:var(--accent);text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,.table-scroll:focus-visible{outline:3px solid var(--teal);outline-offset:5px}
+.wrap{max-width:1220px;margin:auto;padding:0 44px;background:var(--sheet);min-height:100vh}header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;padding:24px 0;border-bottom:1px solid var(--line)}.brand{font-weight:750;color:var(--ink);text-decoration:none;font-size:1.04rem}nav{display:flex;flex-wrap:wrap;gap:12px 22px}nav a{font-size:.9rem}.languages{padding:16px 0;gap:12px 24px}.languages [aria-current=page]{color:var(--ink);font-weight:700;text-decoration-thickness:3px}.theme{border:0;padding:0;margin:0;display:flex;gap:12px;align-items:center;font-size:.88rem}.theme legend{float:left;margin-right:12px;color:var(--muted)}.theme label{display:flex;gap:5px;align-items:center;min-height:36px;cursor:pointer}.theme input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+.hero{padding:58px 0 42px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:52px;align-items:center}.hero>div{min-width:0}.eyebrow{font-size:.76rem;letter-spacing:.1em;color:var(--teal);font-weight:700;margin:0 0 14px}.hero h1{font-size:clamp(2.35rem,4.7vw,3.8rem);line-height:1.08;letter-spacing:-.045em;max-width:750px;margin:0 0 24px;font-weight:650}h1,h2,h3,p,li,summary{overflow-wrap:anywhere}h2{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.2;letter-spacing:-.025em;margin:0 0 18px;font-weight:650}h3{font-size:1.08rem;line-height:1.35;margin:0 0 12px}p{margin:0 0 16px}.lead{font-size:1.1rem;color:var(--muted)}.small,.table-note{font-size:.88rem;color:var(--muted)}.small{margin-top:20px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 16px}.button{display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:11px 17px;border:1px solid var(--accent);border-radius:8px;font:inherit;font-size:.9rem;font-weight:650;text-decoration:none;background:transparent;color:var(--accent);cursor:pointer;min-height:44px}.button.primary{background:var(--accent);color:var(--button-ink)}.button:hover{box-shadow:0 0 0 2px var(--soft)}.panel,.example,.feedback{background-color:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px}
+.flow{margin:0}.flow figcaption{font-weight:650;margin-bottom:18px}.flow ol{list-style:none;padding:0;margin:0;display:grid;gap:0;counter-reset:step}.flow li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;position:relative;padding:0 0 20px;counter-increment:step}.flow li:before{content:counter(step,decimal-leading-zero);font: .84rem ui-monospace,monospace;color:var(--teal);margin-top:3px}.flow li:not(:last-child):after{content:"↓";position:absolute;left:8px;bottom:0;color:var(--muted)}.flow li:last-child{padding-bottom:0;font-weight:650}.flow .small{margin:20px 0 0;font-size:.84rem}
+.content{padding:46px 0;border-top:1px solid var(--line)}.section-head{max-width:830px;margin-bottom:24px}.quick-layout,.columns,.cost-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}.quick-layout{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.quick-layout>*,.columns>*,.cost-layout>*{min-width:0}.prompt label{display:block;font-weight:650;margin-bottom:10px}.prompt textarea{display:block;width:100%;resize:vertical;min-height:240px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:16px;font: .94rem/1.6 system-ui,sans-serif}.prompt .actions{margin:14px 0 8px}.copy-only{display:none}.js .copy-only{display:inline-flex}.copy-status{font-size:.86rem;color:var(--teal);min-height:1.65em;margin:0}.quick-intro .button{margin:4px 0 20px}.quiet-rule{padding-top:16px;border-top:1px solid var(--line);margin-top:20px}
+.case-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px}.path-list{margin:16px 0 18px;display:grid;gap:12px}.path-list>div{padding:10px 0 10px 14px;border-left:3px solid var(--line)}.path-list>div:last-child{border-color:var(--teal)}.path-list dt{font-size:.85rem;color:var(--muted);margin-bottom:3px}.path-list dd{margin:0}.path-list code{color:var(--ink);font-size:.82rem;display:block}.caveat{border-left:3px solid var(--teal);padding-left:16px;color:var(--muted);font-size:.9rem;margin-top:22px}.case-grid details{margin-top:20px}.use-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.use-grid .panel{padding:22px}.use-grid p:last-child{margin:0}.use-grid .number{font: .82rem ui-monospace,monospace;color:var(--teal);display:block;margin-bottom:20px}.bar-chart{margin:22px 0}.bar-row{margin-bottom:18px}.bar-label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin-bottom:6px}.bar-label span:last-child{font-family:ui-monospace,monospace;font-size:.9rem}.bar-track{height:12px;background:var(--track);border-radius:3px;overflow:hidden}.bar-fill{height:100%;background:var(--accent)}.bar-row:last-child .bar-fill{background:var(--teal)}.cost-stack{list-style:none;padding:0;margin:18px 0;display:flex;flex-wrap:wrap;gap:8px}.cost-stack li{margin:0;display:flex;align-items:center;gap:8px}.cost-stack li:not(:first-child):before{content:"+";color:var(--muted)}.cost-stack span{background:var(--soft);padding:4px 9px;border-radius:4px;font-size:.88rem}.decision{padding:20px 0 0;border-top:1px solid var(--line);margin-top:20px}.decision ol{padding-left:22px;margin-bottom:0}
+summary{cursor:pointer;font-weight:650;color:var(--accent);padding:14px 0;min-height:44px}.technical{border-top:1px solid var(--line);padding:8px 0 24px}.technical>summary{font-size:1.08rem}.technical[open]>summary{margin-bottom:16px}.technical .content{padding:30px 0}.example{margin:24px 0}.example h2{font-size:1.25rem}.technical .hero-source{max-width:880px}.columns{gap:36px}code{font:.88em/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--accent);overflow-wrap:anywhere}pre{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:8px;white-space:pre-wrap;overflow-x:auto}ul,ol{padding-left:22px}li{margin-bottom:8px}.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:24px 0}table{width:100%;min-width:620px;border-collapse:collapse;text-align:left}caption{text-align:left;padding:18px 22px;background:var(--panel);font-weight:650}th,td{padding:14px 20px;border-top:1px solid var(--line);vertical-align:top}thead th{background:var(--panel)}tbody th{font-weight:500;width:34%}td{color:var(--muted)}.metric{color:var(--accent);font-family:ui-monospace,monospace;white-space:nowrap}.files{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 32px}.files li{padding:16px 0;border-bottom:1px solid var(--line);min-width:0}.files a{font-family:ui-monospace,monospace}.files span{display:block;margin-top:4px;color:var(--muted)}.app{color:var(--muted);max-width:850px}.app h2{font-size:1.3rem;color:var(--ink)}footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:26px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}.skip{position:absolute;top:-150px;left:20px;background:var(--panel);padding:12px;z-index:5}.skip:focus{top:10px}
+@media(max-width:900px){.hero{gap:28px}.use-grid{grid-template-columns:1fr}.use-grid .panel{display:grid;grid-template-columns:30px 1fr;gap:0 12px}.use-grid .number{grid-row:span 2;margin-bottom:0}.quick-layout{grid-template-columns:1fr}.prompt textarea{min-height:190px}}
+@media(max-width:700px){.wrap{padding:0 20px}.hero{padding:36px 0;grid-template-columns:1fr;gap:28px}.hero h1{font-size:clamp(2.2rem,8vw,3rem)}header{gap:14px;padding:20px 0}.theme{flex-basis:100%}.theme label{min-height:44px}.case-grid,.cost-layout,.columns{grid-template-columns:1fr;gap:20px}.panel,.example,.feedback{padding:22px}.content{padding:34px 0}.files{grid-template-columns:1fr}.languages{gap:8px 20px}.languages a{min-height:36px;display:inline-flex;align-items:center}.section-head{margin-bottom:20px}.flow ol{gap:0}.actions .button{max-width:100%}.prompt textarea{min-height:280px}.theme legend{margin-right:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media(forced-colors:active){.panel,.example,.feedback{background-image:none}.bar-fill{background:CanvasText}.bar-track{border:1px solid CanvasText}}
+.content.app{max-width:none;padding:18px 0 16px;font-size:8px;line-height:1.2}.app h2{font-size:.92rem;margin:0 0 8px;letter-spacing:0}.app ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 20px;margin:0;padding:0;list-style:none}.app li{margin:0;padding:0;min-width:0}@media(max-width:700px){.app ul{grid-template-columns:1fr;gap:2px}.content.app{padding:16px 0}}
 </style>
 <link rel="canonical" href="https://gg-qandv.github.io/opencode-mcp/uk/">
 <link rel="alternate" hreflang="en" href="https://gg-qandv.github.io/opencode-mcp/">
@@ -77,33 +32,52 @@ footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; 
 <a class="skip" href="#main">Перейти до вмісту</a>
 <div class="wrap">
 <header>
-<a class="brand" href="./">opencode-mcp / Ladder</a>
+<a class="brand" href="./">Ladder Audit</a>
 <nav aria-label="Основна навігація"><a href="#install">Встановлення</a><a href="#files">Файли</a><a href="https://github.com/GG-QandV/opencode-mcp">GitHub</a><a href="../privacy.html">Конфіденційність (англійською)</a></nav>
+<fieldset class="theme"><legend>Оформлення</legend><label><input id="theme-light" type="radio" name="theme" value="light" checked>Світла</label><label><input id="theme-dark" type="radio" name="theme" value="dark">Темна</label></fieldset>
 </header><nav class="languages" aria-label="Мова"><a href="../" lang="en" hreflang="en">English</a><a href="../uk/" lang="uk" hreflang="uk" aria-current="page">Українська</a><a href="../ru/" lang="ru" hreflang="ru">Русский</a><a href="../pl/" lang="pl" hreflang="pl">Polski</a></nav>
 <main id="main">
-<div class="hero">
-<div>
-<p class="eyebrow">Аудит Ladder</p>
-<h1>Перевіряйте специфікації, інструкції &amp; робочі процеси агентів.</h1>
+<div class="hero"><div><p class="eyebrow">ПЕРШ НІЖ НАТИСНУТИ «ЗАПУСТИТИ»</p><h1>Перевірте завдання.<br>Потім доручіть його агенту.</h1><p class="lead">Знаходьте пропущені вимоги, крихкі залежності та сценарії відмови у специфікаціях, інструкціях і багатокрокових завданнях. Вимагайте підтверджень до передавання у виконання.</p><div class="actions"><a class="button primary" href="#quick-start">Спробувати на своєму завданні</a><a class="button" href="#cost">Результат і витрати</a></div><p class="small">Відкрита методика аудиту · 12 кроків · 9 класів помилок</p></div><figure class="flow panel"><figcaption>Від чернетки до перевіреного завдання</figcaption><ol><li>Чернетка завдання</li><li>Аудит Ladder</li><li>Виправлення зауважень, якщо є</li><li>Перевірка зачеплених пунктів</li><li>Виконання або зупинка</li></ol><p class="small">Переходьте до виконання лише за підтвердженої готовності. Невирішені зауваження або брак доказів означають зупинку та звіт власнику. Автоматичного циклу повторів немає.</p></figure></div><section class="content" id="quick-start" aria-labelledby="quick-title"><div class="quick-layout"><div class="quick-intro"><p class="eyebrow">01 / НЕХАЙ АГЕНТ РОЗБЕРЕТЬСЯ</p><h2 id="quick-title">Почніть без вивчення інструкції.</h2><p>Прикріпіть Canon і своє завдання до повідомлення агенту. Вставте цей текст; для першої спроби встановлення у проєкт не потрібне.</p><a class="button primary" href="../audit-ladder-canon.md" download>Завантажити Canon</a><p class="table-note">Canon і пов’язані інструкції — англійською. Агент може перевірити завдання вашою мовою. Саме копіювання повідомлення не підтверджує проведення аудиту.</p><p class="quiet-rule">Потрібні регулярні аудити? <a href="#install">Налаштувати один раз для проєкту</a></p></div><div class="panel prompt"><label for="quick-prompt">Повідомлення для вашого агента</label><textarea id="quick-prompt" readonly spellcheck="false" rows="8">Вивчи прикріплений канон Ladder і застосуй його для аудиту завдання нижче. Саме завдання поки не виконуй. Виправ підтверджені недоліки в його тексті, збережи початкову мету й обмеження. Використовуй доступні джерела та явно познач усе, що не вдалося перевірити. Покажи готове завдання, суттєві виправлення й решту обмежень.
+
+Завдання: [вставте текст свого завдання]</textarea><div class="actions"><button class="button copy-only" type="button" data-copy="quick-prompt" data-copied="Скопійовано. Додайте завдання перед надсиланням." data-fallback="Текст виділено. Натисніть Ctrl/Cmd+C для копіювання.">Скопіювати повідомлення</button></div><p id="copy-status" class="copy-status" role="status" aria-live="polite"></p></div></div></section><section class="content" id="case" aria-labelledby="case-title"><div class="section-head"><p class="eyebrow">02 / ОДИН ЗАДОКУМЕНТОВАНИЙ КЕЙС</p><h2 id="case-title">Шість зауважень до реалізації.</h2><p>Агент підготував завдання на локалізацію цього лендингу. Потім та сама модель перевірила свою інструкцію за вихідними файлами репозиторію. Аудит зафіксував шість груп потенційних дефектів; чотири отримали високу значущість у межах цієї самоперевірки.</p></div><div class="case-grid"><div class="panel"><h3>Невелика зміна шляху. Інше призначення.</h3><dl class="path-list"><div><dt>Файл на сайті</dt><dd><code>/opencode-mcp/audit-ladder.md</code></dd></div><div><dt>Початкове відносне посилання з uk/</dt><dd><code>./audit-ladder.md → /opencode-mcp/uk/audit-ladder.md</code></dd></div><div><dt>Коректне призначення з uk/</dt><dd><code>../audit-ladder.md → /opencode-mcp/audit-ladder.md</code></dd></div></dl><p class="table-note">Копіювання кореневої сторінки до мовної папки змінює розв’язання відносних посилань. Аудит вимагав явного контракту URL до реалізації.</p></div><div class="panel"><h3>Уточнення теж має ціну.</h3><p>Текст завдання: 1 858 → 11 406 байтів (приблизно ×6,14). Це зростання документа, а не кількість токенів, час аудиту чи його ефективність.</p><details><summary>Що ще виявив аудит?</summary><ul><li>Невизначені межі перекладу та privacy</li><li>Брак перевірок стану й актуальності репозиторію</li><li>Недостатній захист значень і атрибутів метрик</li><li>Перевірки, здатні повідомити про успіх без перевірки результату</li><li>Необмежені операції сервера та неповне очищення</li></ul></details></div></div><p class="caveat">Один самоаудит тією самою моделлю, без порівняльного експерименту. Шість зауважень — не відсоток виявлення, не шість збоїв робочого сайту й не доказ економії.</p><a href="../examples/localization-case.md" hreflang="en">Розбір кейсу та межі доказів (англійською)</a></section><section class="content" id="when" aria-labelledby="when-title"><p class="eyebrow">03 / ДЕ ЦЕ МОЖЕ ДОПОМОГТИ</p><h2 id="when-title">Вибирайте глибину під своє завдання.</h2><div class="use-grid"><div class="panel"><span class="number">01</span><h3>Перед делегуванням</h3><p>Одну неясну інструкцію можуть отримати кілька виконавців. Перевірте завдання до розподілу.</p></div><div class="panel"><span class="number">02</span><h3>Перед суттєвими діями</h3><p>Перевірте передумови, дозволи, зупинку й відновлення до міграцій, публікації або пакетних змін.</p></div><div class="panel"><span class="number">03</span><h3>За багатьох умов</h3><p>Простежте версії, залежності, формати та відмови, коли окремо правдоподібні кроки мають працювати разом.</p></div></div><p class="caveat">Для простої зворотної дії повний аудит може коштувати більше, ніж дає. Глибину вибираєте ви; універсальної окупності Ladder не встановлено.</p></section><section class="content" id="cost" aria-labelledby="cost-title"><p class="eyebrow">04 / ОЦІНІТЬ СВІЙ КОМПРОМІС</p><h2 id="cost-title">Чи виправдовує перевірка витрати контексту?</h2><div class="cost-layout"><div class="panel"><h3>Опубліковані розміри інструкцій</h3><p class="table-note">еталонних токенів</p><div class="bar-chart" role="group" aria-label="Опубліковані розміри інструкцій"><div class="bar-row"><div class="bar-label"><a href="../audit-ladder-lite.md" download>Lite</a><span lang="en">1,188</span></div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:61.746%"></div></div></div><div class="bar-row"><div class="bar-label"><a href="../audit-ladder.md" download>Full</a><span lang="en">1,302</span></div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:67.672%"></div></div></div><div class="bar-row"><div class="bar-label"><a href="../audit-ladder-canon.md" download>Canon</a><span lang="en">1,924</span></div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:100.000%"></div></div></div></div><p>Setup: 731 еталонний токен, завантажується один раз під час встановлення.</p><p class="table-note">o200k_base · початкові опубліковані значення, не переміряні для цього оформлення. Це розміри інструкцій, а не повний рахунок за аудит.</p></div><div class="panel"><h3>Із чого складається реальний запуск</h3><ul class="cost-stack"><li><span>Інструкція</span></li><li><span>Завдання й контекст</span></li><li><span>Отримані докази</span></li><li><span>Відповіді та повтори</span></li><li><span>Витрати інструментів, якщо є</span></li></ul><p>Порівняйте очікувану цінність відвернених наслідків із додатковою вартістю аудиту. Щоб поєднувати токени, час і ризик, потрібна спільна основа порівняння. Універсальний поріг окупності не виміряно.</p><div class="decision"><ol><li>Чого може коштувати помилка в цьому завданні?</li><li>Які зауваження справді підтверджено?</li><li>Що аудит додав до звичайного процесу?</li></ol></div></div></div></section><section class="content" id="install" aria-labelledby="install-title">
+<h2 id="install-title">Налаштуйте один раз. Перевіряйте під час роботи.</h2>
+<div class="columns">
+<div><h3>Виберіть і встановіть</h3>
+<p>Передайте <code>ladder-setup.md</code> і вибраний файл аудиту своєму агенту. Налаштування зберігає одне рішення про інструменти на рівні проєкту та встановлює вибрану робочу інструкцію в правила агента або робочий процес.</p>
+<p>У вже налаштованому проєкті додайте вибрану інструкцію Ladder безпосередньо до <code>AGENTS.md</code>, <code>CLAUDE.md</code> або до відповідного етапу оркестратора/виконавця.</p></div>
+<div><h3>Застосовуйте перед передаванням результату</h3>
+<p>Підготувавши багатокрокову специфікацію, інструкцію або завдання агенту, застосуйте встановлений Ladder. Для виконуваних змін перевіряйте передумови перед суттєвими діями. Усувайте зауваження в межах дозволеної області, потім повторно перевіряйте зачеплені пункти.</p>
+<p>Не включайте налаштування до контексту регулярних аудитів. Повторно використовуйте збережене рішення, доки не зміняться проєкт, середовище або доступні інструменти.</p></div>
+</div>
+<pre><code lang="en">Before delivering a multi-step spec, plan, instruction,
+agent/worker task, or executing a multi-step change,
+load .ladder/audit-ladder.md and apply it to the artifact
+and affected scope. Report evidence, fixes and limitations.</code></pre>
+<p>Адаптуйте шлях до свого проєкту та переконайтеся, що агент справді завантажує інструкцію.</p>
+</section><section class="content" aria-labelledby="feedback-title">
+<div class="feedback"><h2 id="feedback-title">Спробуйте. Розкажіть, що знайшли.</h2>
+<p>Якщо Ladder допоміг знайти проблему, поставте зірку репозиторію та поділіться кейсом: початкове завдання, підтверджене зауваження, виправлення й витрати, якщо їх виміряно. Брак користі та надмірні витрати аудиту теж важливі для зворотного зв’язку.</p>
+<div class="actions"><a class="button primary" href="https://github.com/GG-QandV/opencode-mcp">Поставити зірку на GitHub</a><a class="button" href="https://github.com/GG-QandV/opencode-mcp/issues">Коментарі &amp; повідомлення про помилки</a></div></div>
+</section>
+<details class="technical" id="technical"><summary>Технічні подробиці: можливості, бюджети доказів та інтеграція</summary><div class="hero-source"><h2>Що перевіряє Ladder</h2>
+
+
 <p class="lead">Правило перевірки «ladder» — це мініаудит, який допомагає знаходити помилки в робочих процесах агентів та оркестраторів під час створення завдань, інструкцій, задач і подібних матеріалів.</p>
 <p>Після того як агент підготує архітектурний документ, специфікацію або інструкції для субагента чи виконавця, виконайте перевірку, застосувавши <code>audit-ladder.md</code>.</p>
 <p class="canon-note"><code>audit-ladder.md</code> — стисла робоча версія <a href="../audit-ladder-canon.md" download>канону</a>. Канон потребує на 622 токени більше (1,924 проти 1,302 з o200k_base) — якщо це несуттєво для вашого бюджету, використовуйте канон.</p>
 <div class="actions"><a class="button primary" href="../ladder-setup.md" download>Завантажити інструкцію зі встановлення</a><a class="button" href="../audit-ladder.md" download>Завантажити інструкцію аудиту</a><a class="button" href="../audit-ladder-canon.md" download>Завантажити канонічну інструкцію</a></div>
 <p class="table-note translation-note">Пов’язані інструкції, документи та приклад правила для агента залишаються англійською. Завантажувані файли не перекладено. Числові рядки метрик збережено в початковому англійському форматі.</p>
-</div>
 <aside class="example" aria-label="Приклад зауваження аудиту">
 <h2>Приклад зауваження</h2>
 <p>У завданні виконавцю сказано: «прочитай вхідні дані, сформуй звіт, познач завдання виконаним».</p>
 <p><strong>L11 · Не описано шлях у разі збою</strong><br>Що станеться, якщо вхідні дані порожні? Визначте умову зупинки або повторної спроби до запуску виконавця.</p>
 <p>Корисний аудит посилається на інструкцію, перевіряє шлях у разі збою та вказує, що залишилося неперевіреним.</p>
 </aside>
-</div>
-<section class="content intro" aria-labelledby="checks-title">
+</div><section class="content intro" aria-labelledby="checks-title">
 <h2 id="checks-title">Простежте весь ланцюжок.</h2>
 <p>Ladder перевіряє L0–L11: від мети та її підстави через можливості, інструменти, вхідні дані, середовище й тести до повного шляху виконання. Він перевіряє кожен зачеплений клас помилок і вимагає підтверджень: посилання на місце у вихідному коді, виводу команди або результату тесту.</p>
 <p>Сам по собі заповнений список перевірок нічого не доводить. Позитивний результат потребує перевірки з явно зазначеними обмеженнями.</p>
-</section>
-<section class="content" id="comparison" aria-labelledby="comparison-title">
+</section><section class="content" id="comparison" aria-labelledby="comparison-title">
 <h2 id="comparison-title">Можливості &amp; обсяг контексту.</h2>
 <p>Виберіть робочу інструкцію для свого проєкту. Обидві версії зберігають усі 12 кроків аудиту та дев’ять класів помилок.</p>
 <div class="table-scroll" role="region" aria-label="Порівняння повного й полегшеного аудиту" tabindex="0">
@@ -133,24 +107,7 @@ footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; 
 <p class="table-note">Орієнтовні підсумки охоплюють одну інструкцію та щойно отримані підтвердження. Схеми інструментів, промпти, аргументи викликів, згенеровані міркування, звіти й оплата повторних ходів збільшують використання моделі. Сума до сплати залежить від провайдера, моделі, кешування та кількості ходів. Фактичні витрати на аудит потребують вимірювання реального запуску.</p>
 <p><a href="../ladder-setup.md">Одноразове налаштування</a> займає <span class="metric" data-file="ladder-setup.md" data-metric="bytes" data-value="3831" lang="en">3.831 KB</span> і <span class="metric" data-file="ladder-setup.md" data-metric="tokens" data-value="731" lang="en">731 reference tokens</span>. Завантажуйте її під час встановлення, потім використовуйте вибрану робочу інструкцію під час роботи.</p>
 <p class="table-note">Виміряно за повними завантажуваними файлами UTF-8, включно з Markdown, із використанням <code>o200k_base</code> з <code>js-tiktoken@1.0.21</code>. 1 KB = 1,000 bytes. Результати залежать від токенізатора. Конфігурація проєкту, оформлення повідомлень, вхідні дані аудиту, результати інструментів і звіти збільшують використаний контекст. <a href="https://github.com/GG-QandV/opencode-mcp/blob/main/scripts/context-sizes.cjs">Відтворити вимірювання</a>.</p>
-</section>
-<section class="content" id="install" aria-labelledby="install-title">
-<h2 id="install-title">Налаштуйте один раз. Перевіряйте під час роботи.</h2>
-<div class="columns">
-<div><h3>Виберіть і встановіть</h3>
-<p>Передайте <code>ladder-setup.md</code> і вибраний файл аудиту своєму агенту. Налаштування зберігає одне рішення про інструменти на рівні проєкту та встановлює вибрану робочу інструкцію в правила агента або робочий процес.</p>
-<p>У вже налаштованому проєкті додайте вибрану інструкцію Ladder безпосередньо до <code>AGENTS.md</code>, <code>CLAUDE.md</code> або до відповідного етапу оркестратора/виконавця.</p></div>
-<div><h3>Застосовуйте перед передаванням результату</h3>
-<p>Підготувавши багатокрокову специфікацію, інструкцію або завдання агенту, застосуйте встановлений Ladder. Для виконуваних змін перевіряйте передумови перед суттєвими діями. Усувайте зауваження в межах дозволеної області, потім повторно перевіряйте зачеплені пункти.</p>
-<p>Не включайте налаштування до контексту регулярних аудитів. Повторно використовуйте збережене рішення, доки не зміняться проєкт, середовище або доступні інструменти.</p></div>
-</div>
-<pre><code lang="en">Before delivering a multi-step spec, plan, instruction,
-agent/worker task, or executing a multi-step change,
-load .ladder/audit-ladder.md and apply it to the artifact
-and affected scope. Report evidence, fixes and limitations.</code></pre>
-<p>Адаптуйте шлях до свого проєкту та переконайтеся, що агент справді завантажує інструкцію.</p>
-</section>
-<section class="content" aria-labelledby="graph-title">
+</section><section class="content" aria-labelledby="graph-title">
 <h2 id="graph-title">Виберіть спосіб перевірки залежностей.</h2>
 <div class="columns">
 <div><h3>З узгодженим графом</h3>
@@ -160,8 +117,7 @@ and affected scope. Report evidence, fixes and limitations.</code></pre>
 <p>Якщо використання графа відхилено або недоступне, налаштування встановлює коротшу інструкцію <code>audit-ladder-lite.md</code>. Пошук у репозиторії, посилання з урахуванням мови, перегляд вихідного коду й diff замінюють операції з графом.</p>
 <p>Обидва режими зберігають L0–L11 та охоплення класів помилок. У звітах зазначаються невирішені залежності й інші обмеження перевірки.</p></div>
 </div>
-</section>
-<section class="content" id="files" aria-labelledby="files-title">
+</section></details><section class="content" id="files" aria-labelledby="files-title">
 <h2 id="files-title">Інструкції для людей і агентів.</h2>
 <ul class="files">
 <li><a href="../ladder-setup.md">ladder-setup.md</a><span>Одноразовий вибір інструментів, збереження конфігурації та встановлення.</span></li>
@@ -171,21 +127,27 @@ and affected scope. Report evidence, fixes and limitations.</code></pre>
 <li><a href="https://github.com/GG-QandV/opencode-mcp/blob/main/README.md">README.md</a><span>Використання, приклади інтеграції та тлумачення результатів аудиту.</span></li>
 <li><a href="../PAGE-SPEC.md">PAGE-SPEC.md</a><span>Вимоги до сторінки, призначення файлів і критерії приймання.</span></li>
 </ul>
-</section>
-<section class="content" aria-labelledby="feedback-title">
-<div class="feedback"><h2 id="feedback-title">Знайшли помилку за допомогою Ladder?</h2>
-<p>Якщо Ladder знаходить помилки у ваших специфікаціях, інструкціях або завданнях, поставте репозиторію зірку на GitHub. Буду також вдячний за коментарі, пропозиції та повідомлення про знайдені помилки.</p>
-<div class="actions"><a class="button primary" href="https://github.com/GG-QandV/opencode-mcp">Поставити зірку на GitHub</a><a class="button" href="https://github.com/GG-QandV/opencode-mcp/issues">Коментарі &amp; повідомлення про помилки</a></div></div>
-</section>
-<section class="content app" aria-labelledby="app-title">
-<h2 id="app-title">Про opencode-mcp</h2>
-<p>Персональний OAuth-клієнт для Google Workspace, яким користується лише власник.</p>
-<p>Застосунок підключає локально запущеного помічника до власного облікового запису Google власника (Gmail, Drive, Docs, Sheets, Slides, Calendar, Forms). Це не публічний сервіс, у ньому немає реєстрації, і його не пропонують третім особам.</p>
-<p>Усі токени авторизації зберігаються локально на комп’ютері власника. Дані не надсилаються нікуди, крім прямих запитів до Google APIs від імені власника.</p>
-<p><a href="../privacy.html">Політика конфіденційності (англійською)</a></p>
-</section>
+</section><section class="content app" aria-labelledby="app-title"><h2 id="app-title">Застосунок OAuth</h2><ul><li>Персональний OAuth-клієнт Google Workspace, лише для власника.</li><li>Локальний помічник підключається до облікового запису Google власника: Gmail, Drive, Docs, Sheets, Slides, Calendar і Forms.</li><li>Не публічний сервіс: без реєстрації та сторонніх користувачів.</li><li>Токени авторизації зберігаються на комп’ютері власника.</li><li>Дані передаються лише напряму до Google APIs від імені власника.</li><li><a href="../privacy.html">Політика конфіденційності (англійською)</a></li></ul></section>
 </main>
-<footer><span>opencode-mcp · Аудит Ladder</span><a href="https://github.com/GG-QandV/opencode-mcp">Відкрити репозиторій</a></footer>
+<footer><span>Ladder Audit</span><a href="https://github.com/GG-QandV/opencode-mcp">Відкрити репозиторій</a></footer>
 </div>
+<script>
+// Progressive clipboard enhancement only. Reading, theme selection and navigation work without JavaScript.
+document.documentElement.classList.add('js');
+for (const button of document.querySelectorAll('[data-copy]')) {
+  button.addEventListener('click', async () => {
+    const field = document.getElementById(button.dataset.copy);
+    const status = document.getElementById('copy-status');
+    try {
+      if (!navigator.clipboard || !window.isSecureContext) throw new Error('manual-copy');
+      await navigator.clipboard.writeText(field.value);
+      status.textContent = button.dataset.copied;
+    } catch {
+      field.focus(); field.select();
+      status.textContent = button.dataset.fallback;
+    }
+  });
+}
+</script>
 </body>
 </html>

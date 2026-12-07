@@ -6,14 +6,15 @@ Help a person or their agent understand when to apply Ladder, install it once fo
 
 ## Page order
 
-1. Introductory Ladder explanation in the selected page language (English by default), with a concrete use case of auditing a spec or worker instruction before handoff. Link to the runtime instruction and setup file.
-2. Explain L0–L11, evidence and bug-class coverage. A pass requires verification. Graph analysis supplements behavioral and contract checks.
-3. Show two stages, setup once and audit during work. Explain direct integration for an already configured project.
-4. Explain graph selection using the phrase “use GitNexus or similar” in English and its equivalent in each translation. Assess suitability and cost, obtain one project-level decision, and reuse it. Cover cloud checkout/mirror indexing and the graph-free alternative.
-5. Provide an agent-rule integration example and a short finding/report example. Explain where installation belongs in AGENTS.md, CLAUDE.md or a workflow.
-6. Show a full/lite functionality matrix with UTF-8 KB and reference token counts, plus the separate one-time setup footprint. Name the tokenizer and explain what the counts include.
-7. Link all files, the repository and GitHub Issues. Ask users to star the repository when Ladder finds bugs, and welcome comments, suggestions and error reports.
-8. Retain the application's OAuth description and accessible privacy-policy link.
+1. Explain the benefit before execution: check a specification, instruction or multi-step task against evidence. Offer first use and the result/cost section as two clear actions.
+2. Show a forward-only process: draft → audit → fix findings if needed → check affected points → execute or stop. No arrow returns to an unbounded audit loop. Missing evidence or unresolved findings ends in a stop and owner report. This is a workflow instruction, not a software-enforced execution gate.
+3. Offer a first try without studying or installing the method: download `audit-ladder-canon.md`, attach it and the task to an agent, and use the provided localized prompt. The prompt prohibits execution, preserves the goal/constraints, requests confirmed corrections and identifies unverified conditions. Keep recurring installation as a separate path.
+4. Present the localization instruction case: six recorded potential-defect groups, four rated High within one same-model self-audit. Show the relative-path counterexample, disclose the revised instruction's byte growth (1,858 → 11,406, about 6.14×), and link the English case note. Do not represent these as production failures, a detection rate, independent validation or proven savings.
+5. Explain useful contexts: delegation, consequential actions and interacting preconditions. State that a full audit can be excessive for a simple reversible action; let readers choose depth.
+6. Separate published instruction sizes (Lite 1,188; Full 1,302; Canon 1,924 reference tokens) from total audit cost. Show proportional static bars with zero baselines, numeric labels and units. Keep setup (731 reference tokens) separate. Explain input/context, evidence retrieval, generated output/retries and possible tool charges without assigning invented proportions. Let readers compare expected avoided consequences with additional cost; no measured universal ROI threshold is claimed.
+7. Explain recurring setup once and audits during work, including direct AGENTS.md/CLAUDE.md or workflow integration for configured projects.
+8. Keep full technical content accessible in native disclosure: L0–L11/evidence, the existing finding example, full/lite functionality matrix, exact metrics and estimation assumptions, graph selection using “use GitNexus or similar” and localized equivalents, approval/coverage/cost requirements, cloud indexing and source tracing. Graph analysis supplements behavior/contract tests.
+9. Link all files, the repository and Issues. Invite users to star the repository when useful and report confirmed findings, costs and negative results. Retain the application's OAuth description and accessible privacy-policy link.
 
 ## Files
 
@@ -39,14 +40,14 @@ Help a person or their agent understand when to apply Ladder, install it once fo
 
 ## Languages and static URLs
 
-- English is the default at `/opencode-mcp/`; Ukrainian, Russian and Polish use `/opencode-mcp/uk/`, `/opencode-mcp/ru/` and `/opencode-mcp/pl/`. The URL alone represents the selection. No scripts, cookies, localStorage, automatic redirects, external assets or analytics are introduced. Browser language does not change the root page. Direct navigation and browser back/forward work.
+- English is the default at `/opencode-mcp/`; Ukrainian, Russian and Polish use `/opencode-mcp/uk/`, `/opencode-mcp/ru/` and `/opencode-mcp/pl/`. The URL alone represents the selection. No cookies, localStorage, automatic redirects, external assets or analytics are introduced. A small inline clipboard enhancement may run only after an explicit copy-button click; the full content, theme controls, navigation, downloads and manual prompt selection work without JavaScript. Browser language does not change the root page. Direct navigation and browser back/forward work.
 - Every landing page offers English / Українська / Русский / Polski links with `lang`, `hreflang` and exactly one `aria-current="page"`. Localize both navigation accessible names. Keep visible keyboard focus and the skip link. Switching languages navigates to that landing root; preserving fragments is not required. The brand stays in the current locale.
 - Root language links use `./`, `./uk/`, `./ru/`, `./pl/`; nested pages use `../`, `../uk/`, `../ru/`, `../pl/` (self may use `./`). Root Markdown and privacy links use `./filename` on English and `../filename` in locales. Preserve project-prefix resolution, inline fragments, external HTTPS destinations and download attributes. Existing IDs and ARIA references stay unchanged.
 - Use UTF-8 and document languages `en`, `uk`, `ru`, `pl`; localize titles and meta descriptions. Each page has an absolute self canonical and reciprocal alternates for all four languages plus `x-default` at `https://gg-qandv.github.io/opencode-mcp/`. Localized canonical/alternate destinations append `uk/`, `ru/` or `pl/`.
 
 ## Translation boundary
 
-The current English `index.html` is the translation source. Preserve its content order and design, allowing only necessary responsive language-navigation adjustments. Translate human-facing navigation, headings, examples, table captions/headers/cells/notes, actions, file descriptions, feedback, OAuth description, footer, skip text and accessible names. Keep the technical meaning of limitations, graph approval, measured values versus estimates, and all 12 steps / nine classes.
+The current English `index.html` is the translation source. Use the approved page order above and the presentation requirements below. Preserve the technical meaning and existing IDs/ARIA targets while reorganizing the content. Translate human-facing navigation, headings, examples, table captions/headers/cells/notes, actions, file descriptions, feedback, OAuth description, footer, skip text and accessible names. Keep the technical meaning of limitations, graph approval, measured values versus estimates, and all 12 steps / nine classes.
 
 Preserve brands, tool names, code identifiers, filenames, URLs and numerical values. Metric display strings (including example-estimate cells) and `data-file` / `data-metric` / `data-value` attributes remain exactly as in English. Preserve the English agent-rule code block, marked `lang="en"`. Explain in each locale that linked instructions/documents and the rule example remain English, downloads are not translated, and metric strings retain the original English format. Do not invent efficacy claims or statistics.
 
@@ -63,3 +64,19 @@ Apply `audit-ladder-canon.md` for audit methodology; do not duplicate that metho
 - Demonstrate checker sensitivity using broken temporary fixtures for wrong destinations, missing content/labels, broken nested links, altered metadata/metrics, bounded request failure, wrong prefix/stale copy, empty pages and a harmless synthetic secret marker. Restore the good fixture and rerun affected checks. Keep logs/fixtures outside the checkout; clean up owned servers and temporary copies.
 - Preserve existing context counts as baseline claims; any new token measurement uses only the existing script, `js-tiktoken@1.0.21` and `o200k_base`. That script covers three instruction files, not the canon. Do not claim remeasurement without an actual run.
 - Review complete changed files, including untracked translations, for private data and unexpected external requests. Run `git diff --check`; retain only the intended landing/spec changes and README entry-point documentation if needed. Report commands, actual results, negative controls and unresolved checks. Local validation does not establish production verification. No commit, push or deployment is part of this localization task.
+
+
+## Presentation and interaction
+
+- Use a light theme by default, drawing on the blog's gray-blue background, pale reading surfaces, dark type, violet links and teal evidence accents. Adapt its visual character to a compact landing page; “about 80%” is a design reference, not a measured similarity score.
+- Offer an explicit, localized Light/Dark radio group on all four pages. Implement the theme with CSS and native controls; the dark option uses blue-gray rather than black surfaces. Theme selection is local to the current document; no stored preference or automatic redirect is introduced.
+- Use plain reading surfaces without decorative dot, diamond, lattice or other graphic background patterns. Distinguish blocks with surface color, spacing and fine borders.
+- Reflow the process vertically and use only forward arrows. Show exact token values as text alongside bars; never encode essential information by color alone. The total-cost ingredients have no quantitative lengths because their shares are unknown.
+- Keep a real labeled, read-only textarea for the localized quick-start prompt. With JavaScript, expose the Copy button and announce success only after clipboard resolution. On failure, select the text and show a manual-copy instruction. With JavaScript disabled, retain the textarea and all first-use instructions without a nonfunctional copy button.
+- Preserve visible focus, the skip link, native disclosure semantics, readable contrast and internal table scrolling. Validate both themes on all four languages at 320, 375, 768 and 1440 CSS pixels, with and without JavaScript as appropriate. Confirm no horizontal document overflow, no unexpected requests, correct canonical/alternate links and unchanged protected instruction/privacy/script bytes. Keep development logs and screenshots outside the checkout.
+
+- Display `Ladder Audit` as the top brand and footer identity. Keep repository URLs unchanged. Present the OAuth application information as six concise localized list items, including an accessible privacy-policy link. Use compact typography and vertical spacing, with two columns on wider screens and one on mobile; preserve the substantive existing application/privacy claims and keep privacy.html verbatim.
+
+- Owner refinement: OAuth list text is exactly 8px with line-height 1.2, no list markers or indentation, and 2px row gaps. The heading remains separate.
+
+- Place the feedback/star invitation immediately before the technical-details disclosure, ahead of the file list.
