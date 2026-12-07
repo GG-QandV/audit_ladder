@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ladder to oparty na dowodach miniaudyt specyfikacji, instrukcji dla agentów, zmian kodu i procesów pracy. Skonfiguruj raz i audytuj przed przekazaniem wyniku.">
+<title>Audyt Ladder · opencode-mcp</title>
+<style>
+:root { color-scheme: dark; --bg:#111916; --panel:#19241f; --ink:#f2f5ee; --muted:#b9c9bd; --line:#3d5045; --accent:#d2f792; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--ink); font:1rem/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; }
+a { color:var(--accent); text-underline-offset:.25em; }
+a:hover { color:white; }
+a:focus-visible { outline:3px solid var(--accent); outline-offset:5px; }
+.wrap { max-width:1100px; margin:auto; padding:0 28px; }
+header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; padding:26px 0; border-bottom:1px solid var(--line); }
+.brand { color:var(--ink); font-weight:650; text-decoration:none; }
+nav { display:flex; flex-wrap:wrap; gap:24px; }
+nav a { font-size:.9rem; }
+.languages { padding:16px 0; gap:12px 24px; }
+.languages [aria-current="page"] { color:var(--ink); font-weight:700; text-decoration-thickness:3px; }
+.hero { padding:78px 0 64px; display:grid; grid-template-columns:1.55fr 1fr; gap:64px; align-items:start; }
+.eyebrow { color:var(--accent); margin:0 0 16px; font-family:ui-monospace,monospace; }
+h1 { overflow-wrap:anywhere; font-size:clamp(2.5rem,5.7vw,4.7rem); line-height:1.06; letter-spacing:-.055em; font-weight:600; margin:0 0 28px; }
+h2 { font-size:clamp(1.7rem,3vw,2.4rem); line-height:1.2; letter-spacing:-.035em; margin:0 0 20px; font-weight:600; }
+h3 { font-size:1.15rem; margin:0 0 12px; }
+p { margin:0 0 18px; }
+.lead { font-size:1.15rem; color:var(--muted); }
+.actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+.button { display:inline-block; padding:12px 20px; border:1px solid var(--line); border-radius:6px; font-weight:600; text-decoration:none; color:var(--ink); }
+.button.primary { color:var(--bg); background:var(--accent); border-color:var(--accent); }
+.button:hover { background:#2e4035; color:white; }
+.button.primary:hover { background:#e4ffb9; color:var(--bg); }
+.example { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:26px; margin-top:12px; }
+.example h2 { font:1rem ui-monospace,monospace; color:var(--accent); letter-spacing:0; }
+.example p { font-size:.95rem; }
+.example p:last-child { margin-bottom:0; color:var(--muted); }
+section.content { padding:44px 0; border-top:1px solid var(--line); }
+.columns { display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+.intro { max-width:780px; }
+code { font:.9em/1.6 ui-monospace,SFMono-Regular,Consolas,monospace; color:var(--accent); overflow-wrap:anywhere; }
+pre { padding:22px; background:var(--panel); border:1px solid var(--line); border-radius:8px; overflow-x:auto; white-space:pre-wrap; }
+ul,ol { padding-left:22px; }
+li { margin-bottom:8px; }
+.table-scroll { overflow-x:auto; border:1px solid var(--line); border-radius:8px; margin:24px 0; }
+.table-scroll:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+table { width:100%; min-width:620px; border-collapse:collapse; text-align:left; }
+caption { text-align:left; padding:18px 22px; background:var(--panel); font-weight:600; }
+th,td { padding:15px 22px; border-top:1px solid var(--line); vertical-align:top; }
+thead th { background:var(--panel); }
+tbody th { font-weight:500; width:34%; }
+td { color:var(--muted); }
+.metric { color:var(--accent); font-family:ui-monospace,monospace; white-space:nowrap; }
+.table-note { color:var(--muted); font-size:.9rem; max-width:860px; }
+.files { list-style:none; padding:0; }
+.files li { padding:16px 0; border-bottom:1px solid var(--line); }
+.files a { font-family:ui-monospace,monospace; }
+.files span { display:block; margin-top:4px; color:var(--muted); }
+.feedback { padding:30px; border-radius:10px; background:var(--panel); }
+.app { color:var(--muted); max-width:800px; }
+.app h2 { color:var(--ink); font-size:1.4rem; }
+footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; padding:26px 0 40px; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
+.skip { position:absolute; left:20px; top:-100px; background:var(--bg); padding:12px; }
+.skip:focus { top:10px; }
+@media (max-width:760px) { .hero,.columns { grid-template-columns:1fr; gap:24px; } .hero { padding:44px 0; } .wrap { padding:0 20px; } header { align-items:flex-start; } nav { gap:16px; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+</style>
+<link rel="canonical" href="https://gg-qandv.github.io/opencode-mcp/pl/">
+<link rel="alternate" hreflang="en" href="https://gg-qandv.github.io/opencode-mcp/">
+<link rel="alternate" hreflang="uk" href="https://gg-qandv.github.io/opencode-mcp/uk/">
+<link rel="alternate" hreflang="ru" href="https://gg-qandv.github.io/opencode-mcp/ru/">
+<link rel="alternate" hreflang="pl" href="https://gg-qandv.github.io/opencode-mcp/pl/">
+<link rel="alternate" hreflang="x-default" href="https://gg-qandv.github.io/opencode-mcp/">
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<div class="wrap">
+<header>
+<a class="brand" href="./">opencode-mcp / Ladder</a>
+<nav aria-label="Nawigacja główna"><a href="#install">Instalacja</a><a href="#files">Pliki</a><a href="https://github.com/GG-QandV/opencode-mcp">GitHub</a><a href="../privacy.html">Prywatność (po angielsku)</a></nav>
+</header><nav class="languages" aria-label="Język"><a href="../" lang="en" hreflang="en">English</a><a href="../uk/" lang="uk" hreflang="uk">Українська</a><a href="../ru/" lang="ru" hreflang="ru">Русский</a><a href="../pl/" lang="pl" hreflang="pl" aria-current="page">Polski</a></nav>
+<main id="main">
+<div class="hero">
+<div>
+<p class="eyebrow">Audyt Ladder</p>
+<h1>Sprawdzaj specyfikacje, instrukcje &amp; procesy pracy agentów.</h1>
+<p class="lead">Reguła sprawdzania „ladder” to miniaudyt, który pomaga wykrywać błędy w procesach pracy agentów i orkiestratorów podczas tworzenia zleceń, instrukcji, zadań i podobnych materiałów.</p>
+<p>Gdy agent przygotuje dokument architektury, specyfikację lub instrukcje dla podagenta albo wykonawcy, przeprowadź sprawdzenie za pomocą <code>audit-ladder.md</code>.</p>
+<p class="canon-note"><code>audit-ladder.md</code> to skrócona wersja robocza <a href="../audit-ladder-canon.md" download>kanonu</a>. Kanon wymaga o 622 tokeny więcej (1,924 zamiast 1,302 przy o200k_base) — jeśli nie ma to znaczenia dla Twojego budżetu, użyj kanonu.</p>
+<div class="actions"><a class="button primary" href="../ladder-setup.md" download>Pobierz instrukcję instalacji</a><a class="button" href="../audit-ladder.md" download>Pobierz instrukcję audytu</a><a class="button" href="../audit-ladder-canon.md" download>Pobierz instrukcję kanoniczną</a></div>
+<p class="table-note translation-note">Powiązane instrukcje, dokumenty i przykład reguły dla agenta pozostają po angielsku. Pliki do pobrania nie są przetłumaczone. Wartości metryk zachowano w oryginalnym angielskim formacie.</p>
+</div>
+<aside class="example" aria-label="Przykładowe ustalenie audytu">
+<h2>Przykładowe ustalenie</h2>
+<p>Zadanie dla wykonawcy brzmi: „odczytaj dane wejściowe, wygeneruj raport, oznacz zadanie jako ukończone”.</p>
+<p><strong>L11 · Brak ścieżki obsługi niepowodzenia</strong><br>Co się stanie, gdy dane wejściowe będą puste? Określ warunek zatrzymania lub ponowienia próby przed uruchomieniem wykonawcy.</p>
+<p>Użyteczny audyt przytacza instrukcję, sprawdza ścieżkę obsługi niepowodzenia i wskazuje, co pozostaje niezweryfikowane.</p>
+</aside>
+</div>
+<section class="content intro" aria-labelledby="checks-title">
+<h2 id="checks-title">Prześledź cały łańcuch.</h2>
+<p>Ladder sprawdza L0–L11: od celu i jego podstawy, przez możliwości, narzędzia, dane wejściowe, środowisko i testy, po pełną ścieżkę wykonania. Sprawdza każdą objętą zmianą klasę błędów i wymaga dowodów, takich jak lokalizacja w źródle, wynik polecenia lub testu.</p>
+<p>Samo wypełnienie listy kontrolnej niczego nie dowodzi. Pozytywny wynik wymaga weryfikacji z wyraźnie wskazanymi ograniczeniami.</p>
+</section>
+<section class="content" id="comparison" aria-labelledby="comparison-title">
+<h2 id="comparison-title">Funkcje &amp; rozmiar kontekstu.</h2>
+<p>Wybierz instrukcję roboczą dla swojego projektu. Obie wersje zachowują wszystkie 12 kroków audytu i dziewięć klas błędów.</p>
+<div class="table-scroll" role="region" aria-label="Porównanie pełnego i uproszczonego audytu" tabindex="0">
+<table>
+<caption>Pełna i uproszczona instrukcja robocza</caption>
+<thead><tr><th scope="col">Funkcja</th><th scope="col">Pełny audyt<br><a href="../audit-ladder.md" download>audit-ladder.md</a></th><th scope="col">Uproszczony audyt<br><a href="../audit-ladder-lite.md" download>audit-ladder-lite.md</a></th></tr></thead>
+<tbody>
+<tr><th scope="row">Kroki audytu L0–L11</th><td>12 kroków</td><td>12 kroków</td></tr>
+<tr><th scope="row">Zakres klas błędów</th><td>9 klas</td><td>9 klas</td></tr>
+<tr><th scope="row">Dowody, kontrole negatywne &amp; ścieżki obsługi niepowodzeń</th><td>Uwzględnione</td><td>Uwzględnione</td></tr>
+<tr><th scope="row">Wpływ na kod wywołujący &amp; miejsca wywołań</th><td>Zapytanie o wpływ w grafie dla zindeksowanego symbolu i ścieżek wywołań</td><td>Znajdź definicje i odwołania za pomocą <code>rg</code> lub narzędzi językowych, następnie przeczytaj kod wywołujący i prześledź importy/eksporty</td></tr>
+<tr><th scope="row">Nieznany kod &amp; zależności</th><td>Zapytanie/kontekst grafu potwierdzone odpowiednim kodem źródłowym</td><td>Prześledź punkty wejścia, wywołania, konfigurację, rejestracje i współdzielony stan na podstawie fragmentów źródeł</td></tr>
+<tr><th scope="row">Bezpieczeństwo zmiany nazwy</th><td>Semantyczna zmiana nazwy za pomocą grafu lub narzędzi językowych, a następnie sprawdzenie kontraktów</td><td>Zmiana nazwy z uwzględnieniem języka, wyszukiwanie starej nazwy/odwołań i sprawdzenie z rzeczywistymi odbiorcami</td></tr>
+<tr><th scope="row">Przegląd zakresu zmian</th><td>Analiza zakresu zmian w grafie, diff i odpowiednie sprawdzenia</td><td>Sprawdź <code>git diff</code>, prześledź objęty zmianą kod wywołujący i sprawdź granice/kontrakty</td></tr>
+<tr><th scope="row">Ograniczenia zakresu zależności</th><td>Zakres indeksu, aktualność i dynamiczne odwołania</td><td>Zakres wyszukiwania, dostępne narzędzia językowe i ręcznie prześledzone ścieżki</td></tr>
+<tr><th scope="row">Zapisana decyzja konfiguracyjna</th><td>Ponownie używana w kolejnych audytach</td><td>Ponownie używana w kolejnych audytach</td></tr>
+<tr><th scope="row">Rozmiar pliku UTF-8</th><td class="metric" data-file="audit-ladder.md" data-metric="bytes" data-value="6772" lang="en">6.772 KB</td><td class="metric" data-file="audit-ladder-lite.md" data-metric="bytes" data-value="6169" lang="en">6.169 KB</td></tr>
+<tr><th scope="row">Tokeny instrukcji · pomiar</th><td class="metric" data-file="audit-ladder.md" data-metric="tokens" data-value="1302" lang="en">1,302</td><td class="metric" data-file="audit-ladder-lite.md" data-metric="tokens" data-value="1188" lang="en">1,188</td></tr>
+<tr><th scope="row">Lokalne obliczenia zależności</th><td>Indeksowanie strukturalne i przeglądanie grafu w GitNexus zużywają 0 tokenów LLM. W innych implementacjach grafu zależy to od ich konstrukcji.</td><td>Lokalne wyszukiwanie, zapytania narzędzi językowych i polecenia Git zużywają 0 tokenów LLM.</td></tr>
+<tr><th scope="row">Dane wejściowe agenta z pobranych dowodów · przykładowe oszacowanie</th><td lang="en">1,000–2,000 additional tokens</td><td lang="en">2,000–8,000 additional tokens</td></tr>
+<tr><th scope="row">Instrukcja + pobrane dowody · przykładowe oszacowanie</th><td lang="en">2,302–3,302 input tokens</td><td lang="en">3,188–9,188 input tokens</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Jak rozumieć koszty pracy.</strong> Obliczenia grafowe odbywają się poza LLM. Agent nadal wykorzystuje kontekst na wywołania narzędzi, zwrócone wyniki i fragmenty źródeł oraz generuje rozumowanie i raport. Opcjonalne zdalne embeddingi lub funkcje grafu oparte na modelach mają osobne koszty u dostawcy. <a href="https://github.com/abhigyanpatwari/GitNexus#security-and-privacy">Dokumentacja GitNexus opisuje lokalne indeksowanie i opcjonalne funkcje modeli</a>.</p>
+<p><strong>Założenia przykładowego budżetu.</strong> Jedno przejście sprawdzające zależności dla jednego zmienionego symbolu, z użyciem istniejącego indeksu strukturalnego GitNexus w pełnej wersji. Oszacowanie z grafem zakłada wynik liczący 500–1,000 tokenów i dwa fragmenty źródeł po 250–500 tokenów. Oszacowanie wersji uproszczonej zakłada 200–500 tokenów wyników wyszukiwania i 4–10 fragmentów źródeł po 450–750 tokenów. Są to oszacowania planistyczne, z zakresami zaokrąglonymi do pełnych tysięcy, oparte na podanych ilościach pobieranego tekstu. Istniejący istotny kontekst może ograniczyć pobieranie nowych danych; szerszy zakres i ponowne próby mogą je zwiększyć.</p>
+<p class="table-note">Przykładowe sumy obejmują jedną instrukcję i nowo pobrane dowody. Schematy narzędzi, prompty, argumenty wywołań, wygenerowane rozumowanie, raporty i rozliczenia kolejnych tur zwiększają zużycie modelu. Łączna opłata zależy od dostawcy, modelu, buforowania i liczby tur. Rzeczywiste koszty audytu wymagają pomiaru podczas wykonania.</p>
+<p><a href="../ladder-setup.md">Jednorazowa konfiguracja</a> zajmuje <span class="metric" data-file="ladder-setup.md" data-metric="bytes" data-value="3831" lang="en">3.831 KB</span> i <span class="metric" data-file="ladder-setup.md" data-metric="tokens" data-value="731" lang="en">731 reference tokens</span>. Wczytaj ją podczas instalacji, a następnie korzystaj z wybranej instrukcji roboczej podczas pracy.</p>
+<p class="table-note">Pomiar obejmuje pełne pliki UTF-8 do pobrania, w tym Markdown, przy użyciu <code>o200k_base</code> z <code>js-tiktoken@1.0.21</code>. 1 KB = 1,000 bytes. Wyniki zależą od tokenizatora. Konfiguracja projektu, formatowanie wiadomości, dane wejściowe audytu, wyniki narzędzi i raporty zwiększają wykorzystywany kontekst. <a href="https://github.com/GG-QandV/opencode-mcp/blob/main/scripts/context-sizes.cjs">Odtwórz pomiary</a>.</p>
+</section>
+<section class="content" id="install" aria-labelledby="install-title">
+<h2 id="install-title">Skonfiguruj raz. Audytuj podczas pracy.</h2>
+<div class="columns">
+<div><h3>Wybierz i zainstaluj</h3>
+<p>Przekaż agentowi <code>ladder-setup.md</code> i wybrany plik audytu. Konfiguracja zapisuje jedną decyzję o narzędziach na poziomie projektu i instaluje wybraną instrukcję roboczą w regułach agenta lub procesie pracy.</p>
+<p>W już skonfigurowanym projekcie dodaj wybraną instrukcję Ladder bezpośrednio do <code>AGENTS.md</code>, <code>CLAUDE.md</code> lub odpowiedniego etapu orkiestratora/wykonawcy.</p></div>
+<div><h3>Zastosuj przed przekazaniem wyniku</h3>
+<p>Po przygotowaniu wieloetapowej specyfikacji, instrukcji lub zadania dla agenta zastosuj zainstalowany Ladder. Przy wykonywaniu zmian sprawdzaj warunki wstępne przed działaniami o istotnych skutkach. Usuń problemy w dozwolonym zakresie, a następnie ponownie sprawdź objęte nimi punkty.</p>
+<p>Nie dołączaj konfiguracji do kontekstu powtarzanych audytów. Używaj zapisanej decyzji, dopóki nie zmieni się projekt, środowisko lub dostępne narzędzia.</p></div>
+</div>
+<pre><code lang="en">Before delivering a multi-step spec, plan, instruction,
+agent/worker task, or executing a multi-step change,
+load .ladder/audit-ladder.md and apply it to the artifact
+and affected scope. Report evidence, fixes and limitations.</code></pre>
+<p>Dostosuj ścieżkę do projektu i sprawdź, czy agent rzeczywiście wczytuje instrukcję.</p>
+</section>
+<section class="content" aria-labelledby="graph-title">
+<h2 id="graph-title">Wybierz sposób sprawdzania zależności.</h2>
+<div class="columns">
+<div><h3>Z zatwierdzonym grafem</h3>
+<p>Możesz użyć GitNexus lub podobnego narzędzia. Podczas konfiguracji oceń zakres projektu, aktualność, przeznaczenie i koszt zasobów, a następnie jednorazowo uzgodnij użycie grafu. Agent chmurowy z wystarczającymi narzędziami i zasobami może zaproponować utworzenie grafu dla lokalnej kopii lub lustra repozytorium.</p>
+<p>Uruchamiaj <a href="https://github.com/abhigyanpatwari/GitNexus">GitNexus</a> bez interfejsu graficznego, aby uprościć konfigurację. Analiza grafu wspiera sprawdzanie zależności obok testów logiki, kontraktów i zakończenia działania.</p></div>
+<div><h3>Ze śledzeniem w kodzie źródłowym</h3>
+<p>Jeśli użycie grafu odrzucono lub jest on niedostępny, konfiguracja instaluje krótszą instrukcję <code>audit-ladder-lite.md</code>. Wyszukiwanie w repozytorium, odwołania uwzględniające język, przegląd źródeł i różnic zastępują operacje grafowe.</p>
+<p>Oba tryby zachowują L0–L11 i zakres klas błędów. Raporty wskazują nierozstrzygnięte zależności i inne ograniczenia weryfikacji.</p></div>
+</div>
+</section>
+<section class="content" id="files" aria-labelledby="files-title">
+<h2 id="files-title">Instrukcje dla ludzi i agentów.</h2>
+<ul class="files">
+<li><a href="../ladder-setup.md">ladder-setup.md</a><span>Jednorazowy wybór narzędzi, zapis konfiguracji i instalacja.</span></li>
+<li><a href="../audit-ladder-canon.md">audit-ladder-canon.md</a><span>Kanon — pełny uniwersalny przewodnik. Wybierz go, jeśli pozwala na to budżet kontekstu.</span></li>
+<li><a href="../audit-ladder.md">audit-ladder.md</a><span>Pełna instrukcja robocza ze sprawdzaniem zależności za pomocą grafu. Skrócona wersja kanonu.</span></li>
+<li><a href="../audit-ladder-lite.md">audit-ladder-lite.md</a><span>Krótsza instrukcja robocza z wyszukiwaniem w repozytorium i śledzeniem w źródłach.</span></li>
+<li><a href="https://github.com/GG-QandV/opencode-mcp/blob/main/README.md">README.md</a><span>Użycie, przykłady integracji i interpretacja wyników audytu.</span></li>
+<li><a href="../PAGE-SPEC.md">PAGE-SPEC.md</a><span>Wymagania strony, role plików i kryteria akceptacji.</span></li>
+</ul>
+</section>
+<section class="content" aria-labelledby="feedback-title">
+<div class="feedback"><h2 id="feedback-title">Ladder pomógł znaleźć błąd?</h2>
+<p>Gdy Ladder znajdzie błędy w Twoich specyfikacjach, instrukcjach lub zadaniach, daj repozytorium gwiazdkę na GitHub. Docenię też komentarze, sugestie i zgłoszenia znalezionych błędów.</p>
+<div class="actions"><a class="button primary" href="https://github.com/GG-QandV/opencode-mcp">Daj gwiazdkę na GitHub</a><a class="button" href="https://github.com/GG-QandV/opencode-mcp/issues">Komentarze &amp; zgłoszenia błędów</a></div></div>
+</section>
+<section class="content app" aria-labelledby="app-title">
+<h2 id="app-title">O opencode-mcp</h2>
+<p>Osobisty klient OAuth dla Google Workspace, używany wyłącznie przez właściciela.</p>
+<p>Aplikacja łączy lokalnie działającego asystenta z własnym kontem Google właściciela (Gmail, Drive, Docs, Sheets, Slides, Calendar, Forms). Nie jest usługą publiczną, nie umożliwia rejestracji i nie jest oferowana osobom trzecim.</p>
+<p>Wszystkie tokeny autoryzacji są przechowywane lokalnie na komputerze właściciela. Dane są wysyłane wyłącznie bezpośrednio do Google APIs w imieniu właściciela.</p>
+<p><a href="../privacy.html">Polityka prywatności (po angielsku)</a></p>
+</section>
+</main>
+<footer><span>opencode-mcp · Audyt Ladder</span><a href="https://github.com/GG-QandV/opencode-mcp">Zobacz repozytorium</a></footer>
+</div>
+</body>
+</html>

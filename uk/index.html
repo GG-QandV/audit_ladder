@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ladder — мініаудит специфікацій, інструкцій для агентів, змін коду та робочих процесів із підтвердженнями. Налаштуйте один раз і перевіряйте перед передаванням результату.">
+<title>Аудит Ladder · opencode-mcp</title>
+<style>
+:root { color-scheme: dark; --bg:#111916; --panel:#19241f; --ink:#f2f5ee; --muted:#b9c9bd; --line:#3d5045; --accent:#d2f792; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--ink); font:1rem/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; }
+a { color:var(--accent); text-underline-offset:.25em; }
+a:hover { color:white; }
+a:focus-visible { outline:3px solid var(--accent); outline-offset:5px; }
+.wrap { max-width:1100px; margin:auto; padding:0 28px; }
+header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; padding:26px 0; border-bottom:1px solid var(--line); }
+.brand { color:var(--ink); font-weight:650; text-decoration:none; }
+nav { display:flex; flex-wrap:wrap; gap:24px; }
+nav a { font-size:.9rem; }
+.languages { padding:16px 0; gap:12px 24px; }
+.languages [aria-current="page"] { color:var(--ink); font-weight:700; text-decoration-thickness:3px; }
+.hero { padding:78px 0 64px; display:grid; grid-template-columns:1.55fr 1fr; gap:64px; align-items:start; }
+.eyebrow { color:var(--accent); margin:0 0 16px; font-family:ui-monospace,monospace; }
+h1 { overflow-wrap:anywhere; font-size:clamp(2.5rem,5.7vw,4.7rem); line-height:1.06; letter-spacing:-.055em; font-weight:600; margin:0 0 28px; }
+h2 { font-size:clamp(1.7rem,3vw,2.4rem); line-height:1.2; letter-spacing:-.035em; margin:0 0 20px; font-weight:600; }
+h3 { font-size:1.15rem; margin:0 0 12px; }
+p { margin:0 0 18px; }
+.lead { font-size:1.15rem; color:var(--muted); }
+.actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+.button { display:inline-block; padding:12px 20px; border:1px solid var(--line); border-radius:6px; font-weight:600; text-decoration:none; color:var(--ink); }
+.button.primary { color:var(--bg); background:var(--accent); border-color:var(--accent); }
+.button:hover { background:#2e4035; color:white; }
+.button.primary:hover { background:#e4ffb9; color:var(--bg); }
+.example { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:26px; margin-top:12px; }
+.example h2 { font:1rem ui-monospace,monospace; color:var(--accent); letter-spacing:0; }
+.example p { font-size:.95rem; }
+.example p:last-child { margin-bottom:0; color:var(--muted); }
+section.content { padding:44px 0; border-top:1px solid var(--line); }
+.columns { display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+.intro { max-width:780px; }
+code { font:.9em/1.6 ui-monospace,SFMono-Regular,Consolas,monospace; color:var(--accent); overflow-wrap:anywhere; }
+pre { padding:22px; background:var(--panel); border:1px solid var(--line); border-radius:8px; overflow-x:auto; white-space:pre-wrap; }
+ul,ol { padding-left:22px; }
+li { margin-bottom:8px; }
+.table-scroll { overflow-x:auto; border:1px solid var(--line); border-radius:8px; margin:24px 0; }
+.table-scroll:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+table { width:100%; min-width:620px; border-collapse:collapse; text-align:left; }
+caption { text-align:left; padding:18px 22px; background:var(--panel); font-weight:600; }
+th,td { padding:15px 22px; border-top:1px solid var(--line); vertical-align:top; }
+thead th { background:var(--panel); }
+tbody th { font-weight:500; width:34%; }
+td { color:var(--muted); }
+.metric { color:var(--accent); font-family:ui-monospace,monospace; white-space:nowrap; }
+.table-note { color:var(--muted); font-size:.9rem; max-width:860px; }
+.files { list-style:none; padding:0; }
+.files li { padding:16px 0; border-bottom:1px solid var(--line); }
+.files a { font-family:ui-monospace,monospace; }
+.files span { display:block; margin-top:4px; color:var(--muted); }
+.feedback { padding:30px; border-radius:10px; background:var(--panel); }
+.app { color:var(--muted); max-width:800px; }
+.app h2 { color:var(--ink); font-size:1.4rem; }
+footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; padding:26px 0 40px; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
+.skip { position:absolute; left:20px; top:-100px; background:var(--bg); padding:12px; }
+.skip:focus { top:10px; }
+@media (max-width:760px) { .hero,.columns { grid-template-columns:1fr; gap:24px; } .hero { padding:44px 0; } .wrap { padding:0 20px; } header { align-items:flex-start; } nav { gap:16px; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+</style>
+<link rel="canonical" href="https://gg-qandv.github.io/opencode-mcp/uk/">
+<link rel="alternate" hreflang="en" href="https://gg-qandv.github.io/opencode-mcp/">
+<link rel="alternate" hreflang="uk" href="https://gg-qandv.github.io/opencode-mcp/uk/">
+<link rel="alternate" hreflang="ru" href="https://gg-qandv.github.io/opencode-mcp/ru/">
+<link rel="alternate" hreflang="pl" href="https://gg-qandv.github.io/opencode-mcp/pl/">
+<link rel="alternate" hreflang="x-default" href="https://gg-qandv.github.io/opencode-mcp/">
+</head>
+<body>
+<a class="skip" href="#main">Перейти до вмісту</a>
+<div class="wrap">
+<header>
+<a class="brand" href="./">opencode-mcp / Ladder</a>
+<nav aria-label="Основна навігація"><a href="#install">Встановлення</a><a href="#files">Файли</a><a href="https://github.com/GG-QandV/opencode-mcp">GitHub</a><a href="../privacy.html">Конфіденційність (англійською)</a></nav>
+</header><nav class="languages" aria-label="Мова"><a href="../" lang="en" hreflang="en">English</a><a href="../uk/" lang="uk" hreflang="uk" aria-current="page">Українська</a><a href="../ru/" lang="ru" hreflang="ru">Русский</a><a href="../pl/" lang="pl" hreflang="pl">Polski</a></nav>
+<main id="main">
+<div class="hero">
+<div>
+<p class="eyebrow">Аудит Ladder</p>
+<h1>Перевіряйте специфікації, інструкції &amp; робочі процеси агентів.</h1>
+<p class="lead">Правило перевірки «ladder» — це мініаудит, який допомагає знаходити помилки в робочих процесах агентів та оркестраторів під час створення завдань, інструкцій, задач і подібних матеріалів.</p>
+<p>Після того як агент підготує архітектурний документ, специфікацію або інструкції для субагента чи виконавця, виконайте перевірку, застосувавши <code>audit-ladder.md</code>.</p>
+<p class="canon-note"><code>audit-ladder.md</code> — стисла робоча версія <a href="../audit-ladder-canon.md" download>канону</a>. Канон потребує на 622 токени більше (1,924 проти 1,302 з o200k_base) — якщо це несуттєво для вашого бюджету, використовуйте канон.</p>
+<div class="actions"><a class="button primary" href="../ladder-setup.md" download>Завантажити інструкцію зі встановлення</a><a class="button" href="../audit-ladder.md" download>Завантажити інструкцію аудиту</a><a class="button" href="../audit-ladder-canon.md" download>Завантажити канонічну інструкцію</a></div>
+<p class="table-note translation-note">Пов’язані інструкції, документи та приклад правила для агента залишаються англійською. Завантажувані файли не перекладено. Числові рядки метрик збережено в початковому англійському форматі.</p>
+</div>
+<aside class="example" aria-label="Приклад зауваження аудиту">
+<h2>Приклад зауваження</h2>
+<p>У завданні виконавцю сказано: «прочитай вхідні дані, сформуй звіт, познач завдання виконаним».</p>
+<p><strong>L11 · Не описано шлях у разі збою</strong><br>Що станеться, якщо вхідні дані порожні? Визначте умову зупинки або повторної спроби до запуску виконавця.</p>
+<p>Корисний аудит посилається на інструкцію, перевіряє шлях у разі збою та вказує, що залишилося неперевіреним.</p>
+</aside>
+</div>
+<section class="content intro" aria-labelledby="checks-title">
+<h2 id="checks-title">Простежте весь ланцюжок.</h2>
+<p>Ladder перевіряє L0–L11: від мети та її підстави через можливості, інструменти, вхідні дані, середовище й тести до повного шляху виконання. Він перевіряє кожен зачеплений клас помилок і вимагає підтверджень: посилання на місце у вихідному коді, виводу команди або результату тесту.</p>
+<p>Сам по собі заповнений список перевірок нічого не доводить. Позитивний результат потребує перевірки з явно зазначеними обмеженнями.</p>
+</section>
+<section class="content" id="comparison" aria-labelledby="comparison-title">
+<h2 id="comparison-title">Можливості &amp; обсяг контексту.</h2>
+<p>Виберіть робочу інструкцію для свого проєкту. Обидві версії зберігають усі 12 кроків аудиту та дев’ять класів помилок.</p>
+<div class="table-scroll" role="region" aria-label="Порівняння повного й полегшеного аудиту" tabindex="0">
+<table>
+<caption>Повна й полегшена робочі інструкції</caption>
+<thead><tr><th scope="col">Можливість</th><th scope="col">Повний аудит<br><a href="../audit-ladder.md" download>audit-ladder.md</a></th><th scope="col">Полегшений аудит<br><a href="../audit-ladder-lite.md" download>audit-ladder-lite.md</a></th></tr></thead>
+<tbody>
+<tr><th scope="row">Кроки аудиту L0–L11</th><td>12 кроків</td><td>12 кроків</td></tr>
+<tr><th scope="row">Охоплення класів помилок</th><td>9 класів</td><td>9 класів</td></tr>
+<tr><th scope="row">Підтвердження, негативні контролі &amp; шляхи в разі збоїв</th><td>Включено</td><td>Включено</td></tr>
+<tr><th scope="row">Вплив на код, що викликає, &amp; місця виклику</th><td>Запит впливу за графом для проіндексованого символу та шляхів його виклику</td><td>Знайти визначення й посилання за допомогою <code>rg</code> або мовних інструментів, потім прочитати код, що викликає, і простежити імпорти/експорти</td></tr>
+<tr><th scope="row">Незнайомий код &amp; залежності</th><td>Запит/контекст графа з підтвердженням за відповідними вихідними файлами</td><td>Простежити точки входу, виклики, конфігурацію, реєстрації та спільний стан за фрагментами вихідного коду</td></tr>
+<tr><th scope="row">Безпечність перейменування</th><td>Семантичне перейменування через граф або мовні інструменти з подальшою перевіркою контрактів</td><td>Перейменування з урахуванням мови, пошук старого імені/посилань і перевірки з реальними споживачами</td></tr>
+<tr><th scope="row">Перевірка зачепленої області</th><td>Аналіз зачепленої області за графом, diff і відповідні перевірки</td><td>Переглянути <code>git diff</code>, простежити зачеплений код, що викликає, і перевірити межі/контракти</td></tr>
+<tr><th scope="row">Обмеження охоплення залежностей</th><td>Охоплення індексу, актуальність і динамічні посилання</td><td>Область пошуку, доступні мовні інструменти та шляхи, простежені вручну</td></tr>
+<tr><th scope="row">Збережене рішення щодо налаштування</th><td>Повторно використовується під час аудитів</td><td>Повторно використовується під час аудитів</td></tr>
+<tr><th scope="row">Розмір файлу UTF-8</th><td class="metric" data-file="audit-ladder.md" data-metric="bytes" data-value="6772" lang="en">6.772 KB</td><td class="metric" data-file="audit-ladder-lite.md" data-metric="bytes" data-value="6169" lang="en">6.169 KB</td></tr>
+<tr><th scope="row">Токени інструкції · виміряно</th><td class="metric" data-file="audit-ladder.md" data-metric="tokens" data-value="1302" lang="en">1,302</td><td class="metric" data-file="audit-ladder-lite.md" data-metric="tokens" data-value="1188" lang="en">1,188</td></tr>
+<tr><th scope="row">Локальне обчислення залежностей</th><td>Структурна індексація та обхід GitNexus використовують 0 токенів LLM. Для інших реалізацій графа це залежить від їхньої будови.</td><td>Локальний пошук, запити мовних інструментів і команди Git використовують 0 токенів LLM.</td></tr>
+<tr><th scope="row">Вхідний контекст агента з отриманих підтверджень · орієнтовна оцінка</th><td lang="en">1,000–2,000 additional tokens</td><td lang="en">2,000–8,000 additional tokens</td></tr>
+<tr><th scope="row">Інструкція + отримані підтвердження · орієнтовна оцінка</th><td lang="en">2,302–3,302 input tokens</td><td lang="en">3,188–9,188 input tokens</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Як розуміти поточні витрати.</strong> Обчислення за графом виконуються поза LLM. Агент і далі використовує контекст для викликів інструментів, отриманих результатів і фрагментів вихідного коду, а також генерує міркування та звіт. Необов’язкові віддалені ембеддинги або функції графа на базі моделей мають окрему вартість у провайдера. <a href="https://github.com/abhigyanpatwari/GitNexus#security-and-privacy">Документація GitNexus про локальну індексацію та необов’язкові функції моделей</a>.</p>
+<p><strong>Припущення для орієнтовного бюджету.</strong> Один прохід перевірки залежностей для одного зміненого символу з наявним структурним індексом GitNexus для повної версії. Оцінка з графом передбачає результат у 500–1,000 токенів і два фрагменти вихідного коду по 250–500 токенів. Оцінка полегшеної версії передбачає 200–500 токенів результатів пошуку та 4–10 фрагментів вихідного коду по 450–750 токенів. Це планові оцінки, округлені до цілих тисяч, на основі зазначених обсягів отримання даних. Уже наявний релевантний контекст може скоротити нове отримання; ширше охоплення та повторні спроби можуть його збільшити.</p>
+<p class="table-note">Орієнтовні підсумки охоплюють одну інструкцію та щойно отримані підтвердження. Схеми інструментів, промпти, аргументи викликів, згенеровані міркування, звіти й оплата повторних ходів збільшують використання моделі. Сума до сплати залежить від провайдера, моделі, кешування та кількості ходів. Фактичні витрати на аудит потребують вимірювання реального запуску.</p>
+<p><a href="../ladder-setup.md">Одноразове налаштування</a> займає <span class="metric" data-file="ladder-setup.md" data-metric="bytes" data-value="3831" lang="en">3.831 KB</span> і <span class="metric" data-file="ladder-setup.md" data-metric="tokens" data-value="731" lang="en">731 reference tokens</span>. Завантажуйте її під час встановлення, потім використовуйте вибрану робочу інструкцію під час роботи.</p>
+<p class="table-note">Виміряно за повними завантажуваними файлами UTF-8, включно з Markdown, із використанням <code>o200k_base</code> з <code>js-tiktoken@1.0.21</code>. 1 KB = 1,000 bytes. Результати залежать від токенізатора. Конфігурація проєкту, оформлення повідомлень, вхідні дані аудиту, результати інструментів і звіти збільшують використаний контекст. <a href="https://github.com/GG-QandV/opencode-mcp/blob/main/scripts/context-sizes.cjs">Відтворити вимірювання</a>.</p>
+</section>
+<section class="content" id="install" aria-labelledby="install-title">
+<h2 id="install-title">Налаштуйте один раз. Перевіряйте під час роботи.</h2>
+<div class="columns">
+<div><h3>Виберіть і встановіть</h3>
+<p>Передайте <code>ladder-setup.md</code> і вибраний файл аудиту своєму агенту. Налаштування зберігає одне рішення про інструменти на рівні проєкту та встановлює вибрану робочу інструкцію в правила агента або робочий процес.</p>
+<p>У вже налаштованому проєкті додайте вибрану інструкцію Ladder безпосередньо до <code>AGENTS.md</code>, <code>CLAUDE.md</code> або до відповідного етапу оркестратора/виконавця.</p></div>
+<div><h3>Застосовуйте перед передаванням результату</h3>
+<p>Підготувавши багатокрокову специфікацію, інструкцію або завдання агенту, застосуйте встановлений Ladder. Для виконуваних змін перевіряйте передумови перед суттєвими діями. Усувайте зауваження в межах дозволеної області, потім повторно перевіряйте зачеплені пункти.</p>
+<p>Не включайте налаштування до контексту регулярних аудитів. Повторно використовуйте збережене рішення, доки не зміняться проєкт, середовище або доступні інструменти.</p></div>
+</div>
+<pre><code lang="en">Before delivering a multi-step spec, plan, instruction,
+agent/worker task, or executing a multi-step change,
+load .ladder/audit-ladder.md and apply it to the artifact
+and affected scope. Report evidence, fixes and limitations.</code></pre>
+<p>Адаптуйте шлях до свого проєкту та переконайтеся, що агент справді завантажує інструкцію.</p>
+</section>
+<section class="content" aria-labelledby="graph-title">
+<h2 id="graph-title">Виберіть спосіб перевірки залежностей.</h2>
+<div class="columns">
+<div><h3>З узгодженим графом</h3>
+<p>Можна використовувати GitNexus або аналог. Під час налаштування оцініть охоплення проєкту, актуальність, призначення та витрати ресурсів, потім один раз узгодьте використання. Хмарний агент із достатніми інструментами й ресурсами може запропонувати створити граф для checkout або дзеркала репозиторію.</p>
+<p>Запускайте <a href="https://github.com/abhigyanpatwari/GitNexus">GitNexus</a> без графічного інтерфейсу для полегшення налаштування. Аналіз графа допомагає перевіряти залежності поряд із тестами логіки, контрактів і завершення.</p></div>
+<div><h3>Із трасуванням за вихідним кодом</h3>
+<p>Якщо використання графа відхилено або недоступне, налаштування встановлює коротшу інструкцію <code>audit-ladder-lite.md</code>. Пошук у репозиторії, посилання з урахуванням мови, перегляд вихідного коду й diff замінюють операції з графом.</p>
+<p>Обидва режими зберігають L0–L11 та охоплення класів помилок. У звітах зазначаються невирішені залежності й інші обмеження перевірки.</p></div>
+</div>
+</section>
+<section class="content" id="files" aria-labelledby="files-title">
+<h2 id="files-title">Інструкції для людей і агентів.</h2>
+<ul class="files">
+<li><a href="../ladder-setup.md">ladder-setup.md</a><span>Одноразовий вибір інструментів, збереження конфігурації та встановлення.</span></li>
+<li><a href="../audit-ladder-canon.md">audit-ladder-canon.md</a><span>Канон — повний універсальний посібник. Бажаний, якщо дозволяє бюджет контексту.</span></li>
+<li><a href="../audit-ladder.md">audit-ladder.md</a><span>Повна робоча інструкція з перевірками залежностей за графом. Стисла версія канону.</span></li>
+<li><a href="../audit-ladder-lite.md">audit-ladder-lite.md</a><span>Коротша робоча інструкція з пошуком у репозиторії та трасуванням за вихідним кодом.</span></li>
+<li><a href="https://github.com/GG-QandV/opencode-mcp/blob/main/README.md">README.md</a><span>Використання, приклади інтеграції та тлумачення результатів аудиту.</span></li>
+<li><a href="../PAGE-SPEC.md">PAGE-SPEC.md</a><span>Вимоги до сторінки, призначення файлів і критерії приймання.</span></li>
+</ul>
+</section>
+<section class="content" aria-labelledby="feedback-title">
+<div class="feedback"><h2 id="feedback-title">Знайшли помилку за допомогою Ladder?</h2>
+<p>Якщо Ladder знаходить помилки у ваших специфікаціях, інструкціях або завданнях, поставте репозиторію зірку на GitHub. Буду також вдячний за коментарі, пропозиції та повідомлення про знайдені помилки.</p>
+<div class="actions"><a class="button primary" href="https://github.com/GG-QandV/opencode-mcp">Поставити зірку на GitHub</a><a class="button" href="https://github.com/GG-QandV/opencode-mcp/issues">Коментарі &amp; повідомлення про помилки</a></div></div>
+</section>
+<section class="content app" aria-labelledby="app-title">
+<h2 id="app-title">Про opencode-mcp</h2>
+<p>Персональний OAuth-клієнт для Google Workspace, яким користується лише власник.</p>
+<p>Застосунок підключає локально запущеного помічника до власного облікового запису Google власника (Gmail, Drive, Docs, Sheets, Slides, Calendar, Forms). Це не публічний сервіс, у ньому немає реєстрації, і його не пропонують третім особам.</p>
+<p>Усі токени авторизації зберігаються локально на комп’ютері власника. Дані не надсилаються нікуди, крім прямих запитів до Google APIs від імені власника.</p>
+<p><a href="../privacy.html">Політика конфіденційності (англійською)</a></p>
+</section>
+</main>
+<footer><span>opencode-mcp · Аудит Ladder</span><a href="https://github.com/GG-QandV/opencode-mcp">Відкрити репозиторій</a></footer>
+</div>
+</body>
+</html>
