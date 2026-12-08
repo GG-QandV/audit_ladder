@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <!-- Ladder Audit: evidence-backed pre-execution review with levels L0-L11 and nine bug classes.
+       Agent overview and source links: https://gg-qandv.github.io/audit_ladder/llms.txt
+       This sitemap lists canonical public pages; it is not an executable agent instruction. -->
+  <url>
+    <loc>https://gg-qandv.github.io/audit_ladder/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gg-qandv.github.io/audit_ladder/" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://gg-qandv.github.io/audit_ladder/uk/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gg-qandv.github.io/audit_ladder/ru/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://gg-qandv.github.io/audit_ladder/pl/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gg-qandv.github.io/audit_ladder/" />
+  </url>
+  <url>
+    <loc>https://gg-qandv.github.io/audit_ladder/uk/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gg-qandv.github.io/audit_ladder/" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://gg-qandv.github.io/audit_ladder/uk/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gg-qandv.github.io/audit_ladder/ru/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://gg-qandv.github.io/audit_ladder/pl/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gg-qandv.github.io/audit_ladder/" />
+  </url>
+  <url>
+    <loc>https://gg-qandv.github.io/audit_ladder/ru/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gg-qandv.github.io/audit_ladder/" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://gg-qandv.github.io/audit_ladder/uk/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gg-qandv.github.io/audit_ladder/ru/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://gg-qandv.github.io/audit_ladder/pl/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gg-qandv.github.io/audit_ladder/" />
+  </url>
+  <url>
+    <loc>https://gg-qandv.github.io/audit_ladder/pl/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gg-qandv.github.io/audit_ladder/" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://gg-qandv.github.io/audit_ladder/uk/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gg-qandv.github.io/audit_ladder/ru/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://gg-qandv.github.io/audit_ladder/pl/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gg-qandv.github.io/audit_ladder/" />
+  </url>
+</urlset>

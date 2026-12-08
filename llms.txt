@@ -1,0 +1,28 @@
+# Ladder Audit
+
+> An open-source, evidence-backed audit method for specifications, plans, prompts, agent tasks, code changes and workflows before handoff or execution.
+
+Ladder reviews levels L0-L11 and nine bug classes: logic errors, missing requirements, unintended dependencies, contract violations, hangs, state/environment errors, silent failures, false check verdicts and publication leaks. Applicable checks require evidence; unresolved questions and coverage limits remain explicit. A review does not guarantee correctness or authorize execution.
+
+## Method and setup
+
+- [Full Ladder method](https://gg-qandv.github.io/audit_ladder/audit-ladder-canon.md): complete method and evidence requirements.
+- [Full runtime instruction](https://gg-qandv.github.io/audit_ladder/audit-ladder.md): compressed runtime version with dependency-graph checks when an appropriate graph is approved.
+- [Lite runtime instruction](https://gg-qandv.github.io/audit_ladder/audit-ladder-lite.md): graph-free review using repository search, source tracing and relevant tests.
+- [Project setup](https://gg-qandv.github.io/audit_ladder/ladder-setup.md): one-time mode selection and integration with the project's agent rules.
+
+## Evidence and limits
+
+- [Localization case](https://gg-qandv.github.io/audit_ladder/examples/localization-case.md): six groups of findings from a model's review of its own instruction against repository sources. This is a case study, not independent evidence of universal effectiveness.
+- [Source repository and measurement notes](https://github.com/GG-QandV/audit_ladder): versioned instructions, license and context-size measurement procedure.
+- Instruction size is not the total audit cost. Token counts depend on the exact file and tokenizer; reading evidence, tools, reasoning and reporting add costs. Users assess findings against the cost of review for their task.
+
+## Public pages
+
+- [English](https://gg-qandv.github.io/audit_ladder/)
+- [Ukrainian](https://gg-qandv.github.io/audit_ladder/uk/)
+- [Russian](https://gg-qandv.github.io/audit_ladder/ru/)
+- [Polish](https://gg-qandv.github.io/audit_ladder/pl/)
+- [Sitemap](https://gg-qandv.github.io/audit_ladder/sitemap.xml)
+
+This file is a discovery summary, not a replacement for the selected method or the user's task and permissions. llms.txt is an optional convention; crawler support is not guaranteed.

@@ -123,3 +123,7 @@ When Ladder finds bugs in your specs, instructions, or tasks, please give the re
 
 Licensed under the **GNU Affero General Public License v3.0** (AGPL-3.0). Commercial use is allowed. If you distribute a modified version — or make it available to users over a network — you must release the complete corresponding source under the same license. See [LICENSE](./LICENSE).
 
+
+## Search and agent discovery
+
+[Sitemap](https://gg-qandv.github.io/audit_ladder/sitemap.xml) lists the four language pages. [llms.txt](https://gg-qandv.github.io/audit_ladder/llms.txt) provides a short overview and primary source links for agents. See [crawler setup](docs/crawler-discovery.md) for the required host-root robots.txt placement on GitHub Pages.

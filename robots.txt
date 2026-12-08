@@ -1,2 +1,6 @@
+# Project copy. Crawlers use https://gg-qandv.github.io/robots.txt at the host root.
+# See docs/crawler-discovery.md for the required host-level setup.
 User-agent: *
 Allow: /
+
+Sitemap: https://gg-qandv.github.io/audit_ladder/sitemap.xml

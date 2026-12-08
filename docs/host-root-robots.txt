@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gg-qandv.github.io/audit_ladder/sitemap.xml
