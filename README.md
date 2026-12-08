@@ -10,9 +10,9 @@ The audit covers L0–L11, from goals and preconditions through tests and whole-
 
 ## Decision flow
 
-![Ladder audit decision flow: a pass with recorded evidence goes to handoff, findings loop through revision and recheck, an evidence gap returns to the task owner](./ladder-flow.svg)
+![Ladder audit decision flow: passed with verification leads to handoff, findings loop through revision and recheck, blocked returns to the task owner and resumes after unblocking](./ladder-flow.svg)
 
-Three outcomes, not two. A pass requires evidence for every applicable check, so "nothing found" on its own does not authorize a handoff. Findings go back through revision and a recheck of the whole affected scope — a fix can break a neighbouring item — and the loop stops at a fixed iteration limit instead of spinning. When the audit lacks data or capability, it returns to the task owner and then resumes; it does not quietly degrade into a partial pass. Every handoff carries the list of checks that stayed unverified.
+Three verdicts, not two: **passed with verification**, **findings**, **blocked**. A pass needs evidence for every applicable check, so a completed checklist — or "nothing found" on its own — does not authorize a handoff. Findings go back through revision and a recheck of the affected scope, because a fix can break a neighbouring item; findings that survive the recheck stop the run instead of becoming a partial pass. Blocked means the audit lacks data, capability or a satisfied precondition: it stops and reports rather than degrading quietly, and resumes only after the owner unblocks it. Every handoff states the verified scope and what stayed unverified.
 
 ## Files
 
