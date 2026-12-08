@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ladder to oparty na dowodach miniaudyt specyfikacji, instrukcji dla agentów, zmian kodu i procesów pracy. Skonfiguruj raz i audytuj przed przekazaniem wyniku.">
+<title>Audyt Ladder</title>
+<style>
+:root {color-scheme:light;--bg:#c9d2dc;--sheet:#e3e8ef;--panel:#f2f5f9;--ink:#20242b;--muted:#4b5563;--line:#bbc5d2;--accent:#5947a8;--teal:#126660;--soft:#e1ddf1;--button-ink:#fff;--track:#d8dfe8;}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;}
+body:has(#theme-dark:checked){color-scheme:dark;--bg:#1b2430;--sheet:#222d3a;--panel:#2b3747;--ink:#f0f3f9;--muted:#c5cddd;--line:#627188;--accent:#cbbfff;--teal:#9eddd3;--soft:#3b3856;--button-ink:#222039;--track:#4a5667;}
+a{color:var(--accent);text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,.table-scroll:focus-visible{outline:3px solid var(--teal);outline-offset:5px}
+.wrap{max-width:1220px;margin:auto;padding:0 44px;background:var(--sheet);min-height:100vh}header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;padding:24px 0;border-bottom:1px solid var(--line)}.brand{font-weight:750;color:var(--ink);text-decoration:none;font-size:1.04rem}nav{display:flex;flex-wrap:wrap;gap:12px 22px}nav a{font-size:.9rem}.languages{padding:16px 0;gap:12px 24px}.languages [aria-current=page]{color:var(--ink);font-weight:700;text-decoration-thickness:3px}.theme{border:0;padding:0;margin:0;display:flex;gap:12px;align-items:center;font-size:.88rem}.theme legend{float:left;margin-right:12px;color:var(--muted)}.theme label{display:flex;gap:5px;align-items:center;min-height:36px;cursor:pointer}.theme input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+.hero{padding:58px 0 42px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:52px;align-items:center}.hero>div{min-width:0}.eyebrow{font-size:.76rem;letter-spacing:.1em;color:var(--teal);font-weight:700;margin:0 0 14px}.hero h1{font-size:clamp(2.35rem,4.7vw,3.8rem);line-height:1.08;letter-spacing:-.045em;max-width:750px;margin:0 0 24px;font-weight:650}h1,h2,h3,p,li,summary{overflow-wrap:anywhere}h2{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.2;letter-spacing:-.025em;margin:0 0 18px;font-weight:650}h3{font-size:1.08rem;line-height:1.35;margin:0 0 12px}p{margin:0 0 16px}.lead{font-size:1.1rem;color:var(--muted)}.small,.table-note{font-size:.88rem;color:var(--muted)}.small{margin-top:20px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 16px}.button{display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:11px 17px;border:1px solid var(--accent);border-radius:8px;font:inherit;font-size:.9rem;font-weight:650;text-decoration:none;background:transparent;color:var(--accent);cursor:pointer;min-height:44px}.button.primary{background:var(--accent);color:var(--button-ink)}.button:hover{box-shadow:0 0 0 2px var(--soft)}.panel,.example,.feedback{background-color:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px}
+.flow{margin:0}.flow figcaption{font-weight:650;margin-bottom:18px}.flow ol{list-style:none;padding:0;margin:0;display:grid;gap:0;counter-reset:step}.flow li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;position:relative;padding:0 0 20px;counter-increment:step}.flow li:before{content:counter(step,decimal-leading-zero);font: .84rem ui-monospace,monospace;color:var(--teal);margin-top:3px}.flow li:not(:last-child):after{content:"↓";position:absolute;left:8px;bottom:0;color:var(--muted)}.flow li:last-child{padding-bottom:0;font-weight:650}.flow .small{margin:20px 0 0;font-size:.84rem}
+.content{padding:46px 0;border-top:1px solid var(--line)}.section-head{max-width:830px;margin-bottom:24px}.quick-layout,.columns,.cost-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}.quick-layout{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.quick-layout>*,.columns>*,.cost-layout>*{min-width:0}.prompt label{display:block;font-weight:650;margin-bottom:10px}.prompt textarea{display:block;width:100%;resize:vertical;min-height:240px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:16px;font: .94rem/1.6 system-ui,sans-serif}.prompt .actions{margin:14px 0 8px}.copy-only{display:none}.js .copy-only{display:inline-flex}.copy-status{font-size:.86rem;color:var(--teal);min-height:1.65em;margin:0}.quick-intro .button{margin:4px 0 20px}.quiet-rule{padding-top:16px;border-top:1px solid var(--line);margin-top:20px}
+.case-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px}.path-list{margin:16px 0 18px;display:grid;gap:12px}.path-list>div{padding:10px 0 10px 14px;border-left:3px solid var(--line)}.path-list>div:last-child{border-color:var(--teal)}.path-list dt{font-size:.85rem;color:var(--muted);margin-bottom:3px}.path-list dd{margin:0}.path-list code{color:var(--ink);font-size:.82rem;display:block}.caveat{border-left:3px solid var(--teal);padding-left:16px;color:var(--muted);font-size:.9rem;margin-top:22px}.case-grid details{margin-top:20px}.use-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.use-grid .panel{padding:22px}.use-grid p:last-child{margin:0}.use-grid .number{font: .82rem ui-monospace,monospace;color:var(--teal);display:block;margin-bottom:20px}.bar-chart{margin:22px 0}.bar-row{margin-bottom:18px}.bar-label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin-bottom:6px}.bar-label span:last-child{font-family:ui-monospace,monospace;font-size:.9rem}.bar-track{height:12px;background:var(--track);border-radius:3px;overflow:hidden}.bar-fill{height:100%;background:var(--accent)}.bar-row:last-child .bar-fill{background:var(--teal)}.cost-stack{list-style:none;padding:0;margin:18px 0;display:flex;flex-wrap:wrap;gap:8px}.cost-stack li{margin:0;display:flex;align-items:center;gap:8px}.cost-stack li:not(:first-child):before{content:"+";color:var(--muted)}.cost-stack span{background:var(--soft);padding:4px 9px;border-radius:4px;font-size:.88rem}.decision{padding:20px 0 0;border-top:1px solid var(--line);margin-top:20px}.decision ol{padding-left:22px;margin-bottom:0}
+@media(max-width:900px){.hero{gap:28px}.use-grid{grid-template-columns:1fr}.use-grid .panel{display:grid;grid-template-columns:30px 1fr;gap:0 12px}.use-grid .number{grid-row:span 2;margin-bottom:0}.quick-layout{grid-template-columns:1fr}.prompt textarea{min-height:190px}}
+@media(max-width:700px){.wrap{padding:0 20px}.hero{padding:36px 0;grid-template-columns:1fr;gap:28px}.hero h1{font-size:clamp(2.2rem,8vw,3rem)}header{gap:14px;padding:20px 0}.theme{flex-basis:100%}.theme label{min-height:44px}.case-grid,.cost-layout,.columns{grid-template-columns:1fr;gap:20px}.panel,.example,.feedback{padding:22px}.content{padding:34px 0}.files{grid-template-columns:1fr}.languages{gap:8px 20px}.languages a{min-height:36px;display:inline-flex;align-items:center}.section-head{margin-bottom:20px}.flow ol{gap:0}.actions .button{max-width:100%}.prompt textarea{min-height:280px}.theme legend{margin-right:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media(forced-colors:active){.panel,.example,.feedback{background-image:none}.bar-fill{background:CanvasText}.bar-track{border:1px solid CanvasText}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ladder Audit">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Audyt Ladder">
+<meta property="og:description" content="Ladder to oparty na dowodach miniaudyt specyfikacji, instrukcji dla agentów, zmian kodu i procesów pracy. Skonfiguruj raz i audytuj przed przekazaniem wyniku.">
+<meta property="og:url" content="https://gg-qandv.github.io/audit_ladder/pl/">
+<meta property="og:image" content="https://gg-qandv.github.io/audit_ladder/og-ladder.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1731">
+<meta property="og:image:height" content="909">
+<meta property="og:image:alt" content="Ladder Audit — 12-krokowa kontrola specyfikacji: drabina L0–L11, 9 klas błędów, brama dowodów">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Audyt Ladder">
+<meta name="twitter:description" content="Ladder to oparty na dowodach miniaudyt specyfikacji, instrukcji dla agentów, zmian kodu i procesów pracy. Skonfiguruj raz i audytuj przed przekazaniem wyniku.">
+<meta name="twitter:image" content="https://gg-qandv.github.io/audit_ladder/og-ladder.png">
+<meta name="twitter:image:alt" content="Ladder Audit — 12-krokowa kontrola specyfikacji: drabina L0–L11, 9 klas błędów, brama dowodów">
+<link rel="canonical" href="https://gg-qandv.github.io/audit_ladder/pl/">
+<link rel="alternate" hreflang="en" href="https://gg-qandv.github.io/audit_ladder/">
+<link rel="alternate" hreflang="uk" href="https://gg-qandv.github.io/audit_ladder/uk/">
+<link rel="alternate" hreflang="ru" href="https://gg-qandv.github.io/audit_ladder/ru/">
+<link rel="alternate" hreflang="pl" href="https://gg-qandv.github.io/audit_ladder/pl/">
+<link rel="alternate" hreflang="x-default" href="https://gg-qandv.github.io/audit_ladder/">
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<div class="wrap">
+<header>
+<a class="brand" href="./">Ladder Audit</a>
+<nav aria-label="Nawigacja główna"><a href="#install">Instalacja</a><a href="#files">Pliki</a><a href="https://github.com/GG-QandV/audit_ladder">GitHub</a></nav>
+<fieldset class="theme"><legend>Wygląd</legend><label><input id="theme-light" type="radio" name="theme" value="light" checked>Jasny</label><label><input id="theme-dark" type="radio" name="theme" value="dark">Ciemny</label></fieldset>
+</header><nav class="languages" aria-label="Język"><a href="../" lang="en" hreflang="en">English</a><a href="../uk/" lang="uk" hreflang="uk">Українська</a><a href="../ru/" lang="ru" hreflang="ru">Русский</a><a href="../pl/" lang="pl" hreflang="pl" aria-current="page">Polski</a></nav>
+<main id="main">
+<div class="hero"><div><p class="eyebrow">ZANIM NACIŚNIESZ „URUCHOM”</p><h1>Sprawdź zadanie.<br>Potem powierz je agentowi.</h1><p class="lead">Znajduj pominięte wymagania, kruche zależności i ścieżki niepowodzenia w specyfikacjach, instrukcjach i zadaniach wieloetapowych. Wymagaj dowodów przed przekazaniem do wykonania.</p><div class="actions"><a class="button primary" href="#quick-start">Wypróbuj na swoim zadaniu</a><a class="button" href="#cost">Wynik i koszty</a></div><p class="small">Otwarta metoda audytu · 12 kroków · 9 klas błędów</p></div><figure class="flow panel"><figcaption>Od szkicu do zweryfikowanego zadania</figcaption><ol><li>Szkic zadania</li><li>Audyt Ladder</li><li>Popraw ustalenia, jeśli są</li><li>Sprawdź objęte zmianą punkty</li><li>Wykonaj lub zatrzymaj</li></ol><p class="small">Przejdź do wykonania tylko przy potwierdzonej gotowości. Nierozstrzygnięte ustalenia lub brak dowodów oznaczają zatrzymanie i raport dla właściciela. Nie ma automatycznej pętli ponowień.</p></figure></div><section class="content" id="quick-start" aria-labelledby="quick-title"><div class="quick-layout"><div class="quick-intro"><p class="eyebrow">01 / NIECH AGENT TO PRZECZYTA</p><h2 id="quick-title">Zacznij bez studiowania instrukcji.</h2><p>Dołącz Canon i swoje zadanie do wiadomości dla agenta. Wklej ten tekst; pierwsza próba nie wymaga instalacji w projekcie.</p><a class="button primary" href="../audit-ladder-canon.md" download>Pobierz Canon</a><p class="table-note">Canon i powiązane instrukcje są po angielsku. Agent może sprawdzić zadanie w Twoim języku. Samo skopiowanie wiadomości nie potwierdza przeprowadzenia audytu.</p><p class="quiet-rule">Potrzebujesz regularnych audytów? <a href="#install">Skonfiguruj raz dla projektu</a></p></div><div class="panel prompt"><label for="quick-prompt">Wiadomość dla Twojego agenta</label><textarea id="quick-prompt" readonly spellcheck="false" rows="8">Przeczytaj dołączony kanon Ladder i zastosuj go do audytu poniższego zadania. Na razie nie wykonuj samego zadania. Popraw potwierdzone braki w jego treści, zachowując pierwotny cel i ograniczenia. Korzystaj z dostępnych źródeł i wyraźnie zaznacz wszystko, czego nie udało się zweryfikować. Zwróć poprawione zadanie, istotne poprawki i pozostałe ograniczenia.
+
+Zadanie: [wklej treść swojego zadania]</textarea><div class="actions"><button class="button copy-only" type="button" data-copy="quick-prompt" data-copied="Skopiowano. Dodaj zadanie przed wysłaniem." data-fallback="Tekst zaznaczony. Naciśnij Ctrl/Cmd+C, aby skopiować.">Kopiuj wiadomość</button></div><p id="copy-status" class="copy-status" role="status" aria-live="polite"></p></div></div></section><section class="content" id="case" aria-labelledby="case-title"><div class="section-head"><p class="eyebrow">02 / JEDEN UDOKUMENTOWANY PRZYPADEK</p><h2 id="case-title">Sześć ustaleń przed implementacją.</h2><p>Agent przygotował zadanie lokalizacji tej strony. Następnie ten sam model sprawdził swoją instrukcję na podstawie źródeł repozytorium. Audyt odnotował sześć grup potencjalnych defektów; cztery oceniono jako istotne w ramach tego autoaudytu.</p></div><div class="case-grid"><div class="panel"><h3>Mała zmiana ścieżki. Inny cel.</h3><dl class="path-list"><div><dt>Plik na stronie</dt><dd><code>/audit_ladder/audit-ladder.md</code></dd></div><div><dt>Pierwotny link względny z uk/</dt><dd><code>./audit-ladder.md → /audit_ladder/uk/audit-ladder.md</code></dd></div><div><dt>Poprawny cel z uk/</dt><dd><code>../audit-ladder.md → /audit_ladder/audit-ladder.md</code></dd></div></dl><p class="table-note">Skopiowanie strony głównej do katalogu języka zmienia rozwiązywanie linków względnych. Audyt wymagał jawnego kontraktu URL przed implementacją.</p></div><div class="panel"><h3>Doprecyzowanie też kosztuje.</h3><p>Tekst zadania: 1 858 → 11 406 bajtów (około ×6,14). To wzrost dokumentu, a nie liczba tokenów, czas audytu ani jego efektywność.</p><details><summary>Co jeszcze wykazał audyt?</summary><ul><li>Nieokreślone granice tłumaczenia i privacy</li><li>Brak kontroli stanu i aktualności repozytorium</li><li>Niewystarczająca ochrona wartości i atrybutów metryk</li><li>Sprawdzenia mogące zgłaszać sukces bez weryfikacji wyniku</li><li>Nieograniczone operacje serwera i niepełne sprzątanie</li></ul></details></div></div><p class="caveat">Jeden autoaudyt tego samego modelu, bez eksperymentu porównawczego. Sześć ustaleń to nie odsetek wykrytych błędów, sześć awarii działającej strony ani dowód oszczędności.</p><a href="../examples/localization-case.md" hreflang="en">Opis przypadku i granice dowodów (po angielsku)</a></section><section class="content" id="when" aria-labelledby="when-title"><p class="eyebrow">03 / GDZIE TO MOŻE POMÓC</p><h2 id="when-title">Dobierz głębokość do zadania.</h2><div class="use-grid"><div class="panel"><span class="number">01</span><h3>Przed delegowaniem</h3><p>Jedna niejasna instrukcja może trafić do kilku wykonawców. Sprawdź zadanie przed rozdzieleniem pracy.</p></div><div class="panel"><span class="number">02</span><h3>Przed istotnymi działaniami</h3><p>Sprawdź warunki wstępne, uprawnienia, zatrzymanie i odzyskiwanie przed migracją, publikacją lub zmianami wsadowymi.</p></div><div class="panel"><span class="number">03</span><h3>Przy wielu warunkach</h3><p>Prześledź wersje, zależności, formaty i niepowodzenia, gdy osobno wiarygodne kroki muszą działać razem.</p></div></div><p class="caveat">Przy prostej, odwracalnej czynności pełny audyt może kosztować więcej, niż wnosi. Ty wybierasz głębokość; uniwersalnej opłacalności Ladder nie ustalono.</p></section><section class="content" id="cost" aria-labelledby="cost-title"><p class="eyebrow">04 / OCEŃ WŁASNY KOMPROMIS</p><h2 id="cost-title">Czy sprawdzenie jest warte kontekstu?</h2><div class="cost-layout"><div class="panel"><h3>Opublikowane rozmiary instrukcji</h3><p class="table-note">tokenów referencyjnych</p><div class="bar-chart" role="group" aria-label="Opublikowane rozmiary instrukcji"><div class="bar-row"><div class="bar-label"><a href="../audit-ladder-lite.md" download>Lite</a><span lang="en">1,188</span></div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:61.746%"></div></div></div><div class="bar-row"><div class="bar-label"><a href="../audit-ladder.md" download>Full</a><span lang="en">1,302</span></div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:67.672%"></div></div></div><div class="bar-row"><div class="bar-label"><a href="../audit-ladder-canon.md" download>Canon</a><span lang="en">1,924</span></div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:100.000%"></div></div></div></div><p>Setup: 731 tokenów referencyjnych, wczytywanych raz podczas instalacji.</p><p class="table-note">o200k_base · pierwotne opublikowane wartości, bez ponownego pomiaru dla tego projektu graficznego. To rozmiary instrukcji, a nie pełny rachunek za audyt.</p></div><div class="panel"><h3>Co składa się na rzeczywiste wykonanie</h3><ul class="cost-stack"><li><span>Instrukcja</span></li><li><span>Zadanie i kontekst</span></li><li><span>Pobrane dowody</span></li><li><span>Odpowiedzi i ponowienia</span></li><li><span>Koszty narzędzi, jeśli są</span></li></ul><p>Porównaj oczekiwaną wartość unikniętych konsekwencji z dodatkowym kosztem audytu. Tokeny, czas i ryzyko wymagają wspólnej podstawy, zanim można je połączyć. Uniwersalnego progu opłacalności nie zmierzono.</p><div class="decision"><ol><li>Ile może kosztować błąd w tym zadaniu?</li><li>Które ustalenia rzeczywiście potwierdzono?</li><li>Co audyt dodał do zwykłego procesu?</li></ol></div></div></div></section><section class="content" id="install" aria-labelledby="install-title">
+<h2 id="install-title">Skonfiguruj raz. Audytuj podczas pracy.</h2>
+<div class="columns">
+<div><h3>Wybierz i zainstaluj</h3>
+<p>Przekaż agentowi <code>ladder-setup.md</code> i wybrany plik audytu. Konfiguracja zapisuje jedną decyzję o narzędziach na poziomie projektu i instaluje wybraną instrukcję roboczą w regułach agenta lub procesie pracy.</p>
+<p>W już skonfigurowanym projekcie dodaj wybraną instrukcję Ladder bezpośrednio do <code>AGENTS.md</code>, <code>CLAUDE.md</code> lub odpowiedniego etapu orkiestratora/wykonawcy.</p></div>
+<div><h3>Zastosuj przed przekazaniem wyniku</h3>
+<p>Po przygotowaniu wieloetapowej specyfikacji, instrukcji lub zadania dla agenta zastosuj zainstalowany Ladder. Przy wykonywaniu zmian sprawdzaj warunki wstępne przed działaniami o istotnych skutkach. Usuń problemy w dozwolonym zakresie, a następnie ponownie sprawdź objęte nimi punkty.</p>
+<p>Nie dołączaj konfiguracji do kontekstu powtarzanych audytów. Używaj zapisanej decyzji, dopóki nie zmieni się projekt, środowisko lub dostępne narzędzia.</p></div>
+</div>
+<pre><code lang="en">Before delivering a multi-step spec, plan, instruction,
+agent/worker task, or executing a multi-step change,
+load .ladder/audit-ladder.md and apply it to the artifact
+and affected scope. Report evidence, fixes and limitations.</code></pre>
+<p>Dostosuj ścieżkę do projektu i sprawdź, czy agent rzeczywiście wczytuje instrukcję.</p>
+</section><section class="content" aria-labelledby="feedback-title">
+<div class="feedback"><h2 id="feedback-title">Wypróbuj. Podziel się wynikiem.</h2>
+<p>Jeśli Ladder pomógł znaleźć problem, daj repozytorium gwiazdkę i opisz przypadek: pierwotne zadanie, potwierdzone ustalenie, poprawkę i koszty, jeśli je zmierzono. Brak korzyści i nadmierny koszt audytu też są cenną informacją zwrotną.</p>
+<div class="actions"><a class="button primary" href="https://github.com/GG-QandV/audit_ladder">Daj gwiazdkę na GitHub</a><a class="button" href="https://github.com/GG-QandV/audit_ladder/issues">Komentarze &amp; zgłoszenia błędów</a></div></div>
+</section>
+<details class="technical" id="technical"><summary>Szczegóły techniczne: funkcje, budżety dowodów i integracja</summary><div class="hero-source"><h2>Co sprawdza Ladder</h2>
+
+
+<p class="lead">Reguła sprawdzania „ladder” to miniaudyt, który pomaga wykrywać błędy w procesach pracy agentów i orkiestratorów podczas tworzenia zleceń, instrukcji, zadań i podobnych materiałów.</p>
+<p>Gdy agent przygotuje dokument architektury, specyfikację lub instrukcje dla podagenta albo wykonawcy, przeprowadź sprawdzenie za pomocą <code>audit-ladder.md</code>.</p>
+<p class="canon-note"><code>audit-ladder.md</code> to skrócona wersja robocza <a href="../audit-ladder-canon.md" download>kanonu</a>. Kanon wymaga o 622 tokeny więcej (1,924 zamiast 1,302 przy o200k_base) — jeśli nie ma to znaczenia dla Twojego budżetu, użyj kanonu.</p>
+<div class="actions"><a class="button primary" href="../ladder-setup.md" download>Pobierz instrukcję instalacji</a><a class="button" href="../audit-ladder.md" download>Pobierz instrukcję audytu</a><a class="button" href="../audit-ladder-canon.md" download>Pobierz instrukcję kanoniczną</a></div>
+<p class="table-note translation-note">Powiązane instrukcje, dokumenty i przykład reguły dla agenta pozostają po angielsku. Pliki do pobrania nie są przetłumaczone. Wartości metryk zachowano w oryginalnym angielskim formacie.</p>
+<aside class="example" aria-label="Przykładowe ustalenie audytu">
+<h2>Przykładowe ustalenie</h2>
+<p>Zadanie dla wykonawcy brzmi: „odczytaj dane wejściowe, wygeneruj raport, oznacz zadanie jako ukończone”.</p>
+<p><strong>L11 · Brak ścieżki obsługi niepowodzenia</strong><br>Co się stanie, gdy dane wejściowe będą puste? Określ warunek zatrzymania lub ponowienia próby przed uruchomieniem wykonawcy.</p>
+<p>Użyteczny audyt przytacza instrukcję, sprawdza ścieżkę obsługi niepowodzenia i wskazuje, co pozostaje niezweryfikowane.</p>
+</aside>
+</div><section class="content intro" aria-labelledby="checks-title">
+<h2 id="checks-title">Prześledź cały łańcuch.</h2>
+<p>Ladder sprawdza L0–L11: od celu i jego podstawy, przez możliwości, narzędzia, dane wejściowe, środowisko i testy, po pełną ścieżkę wykonania. Sprawdza każdą objętą zmianą klasę błędów i wymaga dowodów, takich jak lokalizacja w źródle, wynik polecenia lub testu.</p>
+<p>Samo wypełnienie listy kontrolnej niczego nie dowodzi. Pozytywny wynik wymaga weryfikacji z wyraźnie wskazanymi ograniczeniami.</p>
+</section><section class="content" id="comparison" aria-labelledby="comparison-title">
+<h2 id="comparison-title">Funkcje &amp; rozmiar kontekstu.</h2>
+<p>Wybierz instrukcję roboczą dla swojego projektu. Obie wersje zachowują wszystkie 12 kroków audytu i dziewięć klas błędów.</p>
+<div class="table-scroll" role="region" aria-label="Porównanie pełnego i uproszczonego audytu" tabindex="0">
+<table>
+<caption>Pełna i uproszczona instrukcja robocza</caption>
+<thead><tr><th scope="col">Funkcja</th><th scope="col">Pełny audyt<br><a href="../audit-ladder.md" download>audit-ladder.md</a></th><th scope="col">Uproszczony audyt<br><a href="../audit-ladder-lite.md" download>audit-ladder-lite.md</a></th></tr></thead>
+<tbody>
+<tr><th scope="row">Kroki audytu L0–L11</th><td>12 kroków</td><td>12 kroków</td></tr>
+<tr><th scope="row">Zakres klas błędów</th><td>9 klas</td><td>9 klas</td></tr>
+<tr><th scope="row">Dowody, kontrole negatywne &amp; ścieżki obsługi niepowodzeń</th><td>Uwzględnione</td><td>Uwzględnione</td></tr>
+<tr><th scope="row">Wpływ na kod wywołujący &amp; miejsca wywołań</th><td>Zapytanie o wpływ w grafie dla zindeksowanego symbolu i ścieżek wywołań</td><td>Znajdź definicje i odwołania za pomocą <code>rg</code> lub narzędzi językowych, następnie przeczytaj kod wywołujący i prześledź importy/eksporty</td></tr>
+<tr><th scope="row">Nieznany kod &amp; zależności</th><td>Zapytanie/kontekst grafu potwierdzone odpowiednim kodem źródłowym</td><td>Prześledź punkty wejścia, wywołania, konfigurację, rejestracje i współdzielony stan na podstawie fragmentów źródeł</td></tr>
+<tr><th scope="row">Bezpieczeństwo zmiany nazwy</th><td>Semantyczna zmiana nazwy za pomocą grafu lub narzędzi językowych, a następnie sprawdzenie kontraktów</td><td>Zmiana nazwy z uwzględnieniem języka, wyszukiwanie starej nazwy/odwołań i sprawdzenie z rzeczywistymi odbiorcami</td></tr>
+<tr><th scope="row">Przegląd zakresu zmian</th><td>Analiza zakresu zmian w grafie, diff i odpowiednie sprawdzenia</td><td>Sprawdź <code>git diff</code>, prześledź objęty zmianą kod wywołujący i sprawdź granice/kontrakty</td></tr>
+<tr><th scope="row">Ograniczenia zakresu zależności</th><td>Zakres indeksu, aktualność i dynamiczne odwołania</td><td>Zakres wyszukiwania, dostępne narzędzia językowe i ręcznie prześledzone ścieżki</td></tr>
+<tr><th scope="row">Zapisana decyzja konfiguracyjna</th><td>Ponownie używana w kolejnych audytach</td><td>Ponownie używana w kolejnych audytach</td></tr>
+<tr><th scope="row">Rozmiar pliku UTF-8</th><td class="metric" data-file="audit-ladder.md" data-metric="bytes" data-value="6772" lang="en">6.772 KB</td><td class="metric" data-file="audit-ladder-lite.md" data-metric="bytes" data-value="6169" lang="en">6.169 KB</td></tr>
+<tr><th scope="row">Tokeny instrukcji · pomiar</th><td class="metric" data-file="audit-ladder.md" data-metric="tokens" data-value="1302" lang="en">1,302</td><td class="metric" data-file="audit-ladder-lite.md" data-metric="tokens" data-value="1188" lang="en">1,188</td></tr>
+<tr><th scope="row">Lokalne obliczenia zależności</th><td>Indeksowanie strukturalne i przeglądanie grafu w GitNexus zużywają 0 tokenów LLM. W innych implementacjach grafu zależy to od ich konstrukcji.</td><td>Lokalne wyszukiwanie, zapytania narzędzi językowych i polecenia Git zużywają 0 tokenów LLM.</td></tr>
+<tr><th scope="row">Dane wejściowe agenta z pobranych dowodów · przykładowe oszacowanie</th><td lang="en">1,000–2,000 additional tokens</td><td lang="en">2,000–8,000 additional tokens</td></tr>
+<tr><th scope="row">Instrukcja + pobrane dowody · przykładowe oszacowanie</th><td lang="en">2,302–3,302 input tokens</td><td lang="en">3,188–9,188 input tokens</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Jak rozumieć koszty pracy.</strong> Obliczenia grafowe odbywają się poza LLM. Agent nadal wykorzystuje kontekst na wywołania narzędzi, zwrócone wyniki i fragmenty źródeł oraz generuje rozumowanie i raport. Opcjonalne zdalne embeddingi lub funkcje grafu oparte na modelach mają osobne koszty u dostawcy. <a href="https://github.com/abhigyanpatwari/GitNexus#security-and-privacy">Dokumentacja GitNexus opisuje lokalne indeksowanie i opcjonalne funkcje modeli</a>.</p>
+<p><strong>Założenia przykładowego budżetu.</strong> Jedno przejście sprawdzające zależności dla jednego zmienionego symbolu, z użyciem istniejącego indeksu strukturalnego GitNexus w pełnej wersji. Oszacowanie z grafem zakłada wynik liczący 500–1,000 tokenów i dwa fragmenty źródeł po 250–500 tokenów. Oszacowanie wersji uproszczonej zakłada 200–500 tokenów wyników wyszukiwania i 4–10 fragmentów źródeł po 450–750 tokenów. Są to oszacowania planistyczne, z zakresami zaokrąglonymi do pełnych tysięcy, oparte na podanych ilościach pobieranego tekstu. Istniejący istotny kontekst może ograniczyć pobieranie nowych danych; szerszy zakres i ponowne próby mogą je zwiększyć.</p>
+<p class="table-note">Przykładowe sumy obejmują jedną instrukcję i nowo pobrane dowody. Schematy narzędzi, prompty, argumenty wywołań, wygenerowane rozumowanie, raporty i rozliczenia kolejnych tur zwiększają zużycie modelu. Łączna opłata zależy od dostawcy, modelu, buforowania i liczby tur. Rzeczywiste koszty audytu wymagają pomiaru podczas wykonania.</p>
+<p><a href="../ladder-setup.md">Jednorazowa konfiguracja</a> zajmuje <span class="metric" data-file="ladder-setup.md" data-metric="bytes" data-value="3831" lang="en">3.831 KB</span> i <span class="metric" data-file="ladder-setup.md" data-metric="tokens" data-value="731" lang="en">731 reference tokens</span>. Wczytaj ją podczas instalacji, a następnie korzystaj z wybranej instrukcji roboczej podczas pracy.</p>
+<p class="table-note">Pomiar obejmuje pełne pliki UTF-8 do pobrania, w tym Markdown, przy użyciu <code>o200k_base</code> z <code>js-tiktoken@1.0.21</code>. 1 KB = 1,000 bytes. Wyniki zależą od tokenizatora. Konfiguracja projektu, formatowanie wiadomości, dane wejściowe audytu, wyniki narzędzi i raporty zwiększają wykorzystywany kontekst. <a href="https://github.com/GG-QandV/audit_ladder/blob/main/scripts/context-sizes.cjs">Odtwórz pomiary</a>.</p>
+</section><section class="content" aria-labelledby="graph-title">
+<h2 id="graph-title">Wybierz sposób sprawdzania zależności.</h2>
+<div class="columns">
+<div><h3>Z zatwierdzonym grafem</h3>
+<p>Możesz użyć GitNexus lub podobnego narzędzia. Podczas konfiguracji oceń zakres projektu, aktualność, przeznaczenie i koszt zasobów, a następnie jednorazowo uzgodnij użycie grafu. Agent chmurowy z wystarczającymi narzędziami i zasobami może zaproponować utworzenie grafu dla lokalnej kopii lub lustra repozytorium.</p>
+<p>Uruchamiaj <a href="https://github.com/abhigyanpatwari/GitNexus">GitNexus</a> bez interfejsu graficznego, aby uprościć konfigurację. Analiza grafu wspiera sprawdzanie zależności obok testów logiki, kontraktów i zakończenia działania.</p></div>
+<div><h3>Ze śledzeniem w kodzie źródłowym</h3>
+<p>Jeśli użycie grafu odrzucono lub jest on niedostępny, konfiguracja instaluje krótszą instrukcję <code>audit-ladder-lite.md</code>. Wyszukiwanie w repozytorium, odwołania uwzględniające język, przegląd źródeł i różnic zastępują operacje grafowe.</p>
+<p>Oba tryby zachowują L0–L11 i zakres klas błędów. Raporty wskazują nierozstrzygnięte zależności i inne ograniczenia weryfikacji.</p></div>
+</div>
+</section></details><section class="content" id="files" aria-labelledby="files-title">
+<h2 id="files-title">Instrukcje dla ludzi i agentów.</h2>
+<ul class="files">
+<li><a href="../ladder-setup.md">ladder-setup.md</a><span>Jednorazowy wybór narzędzi, zapis konfiguracji i instalacja.</span></li>
+<li><a href="../audit-ladder-canon.md">audit-ladder-canon.md</a><span>Kanon — pełny uniwersalny przewodnik. Wybierz go, jeśli pozwala na to budżet kontekstu.</span></li>
+<li><a href="../audit-ladder.md">audit-ladder.md</a><span>Pełna instrukcja robocza ze sprawdzaniem zależności za pomocą grafu. Skrócona wersja kanonu.</span></li>
+<li><a href="../audit-ladder-lite.md">audit-ladder-lite.md</a><span>Krótsza instrukcja robocza z wyszukiwaniem w repozytorium i śledzeniem w źródłach.</span></li>
+<li><a href="https://github.com/GG-QandV/audit_ladder/blob/main/README.md">README.md</a><span>Użycie, przykłady integracji i interpretacja wyników audytu.</span></li>
+<li><a href="../PAGE-SPEC.md">PAGE-SPEC.md</a><span>Wymagania strony, role plików i kryteria akceptacji.</span></li>
+</ul>
+</section>
+</main>
+<footer><span>Ladder Audit</span><a href="https://github.com/GG-QandV/audit_ladder">Zobacz repozytorium</a><a href="https://github.com/GG-QandV/audit_ladder/blob/main/LICENSE">AGPL-3.0</a></footer>
+</div>
+<script>
+// Progressive clipboard enhancement only. Reading, theme selection and navigation work without JavaScript.
+document.documentElement.classList.add('js');
+for (const button of document.querySelectorAll('[data-copy]')) {
+  button.addEventListener('click', async () => {
+    const field = document.getElementById(button.dataset.copy);
+    const status = document.getElementById('copy-status');
+    try {
+      if (!navigator.clipboard || !window.isSecureContext) throw new Error('manual-copy');
+      await navigator.clipboard.writeText(field.value);
+      status.textContent = button.dataset.copied;
+    } catch {
+      field.focus(); field.select();
+      status.textContent = button.dataset.fallback;
+    }
+  });
+}
+</script>
+</body>
+</html>
