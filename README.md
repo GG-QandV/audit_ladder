@@ -102,7 +102,7 @@ Graph analysis helps trace dependencies. It cannot prove logic, contracts or ter
 | File | Size | Purpose |
 |---|---|---|
 | `banner-ladder.jpg` | 1920x1080 (16:9) | README hero and wide banner for LinkedIn posts, talks and repo headers |
-| `og-ladder.png` | 1200x630 (1.91:1) | Open Graph / Twitter card preview; also the GitHub social preview |
+| `og-ladder.png` | 1731x909 (1.90:1) | Open Graph / Twitter card preview; also the GitHub social preview |
 | `ladder-flow.svg` | vector, 1080x960 | Decision flow rendered in this README; scales without blur |
 
 The README shows the banner (`banner-ladder.jpg`) at the top: 16:9 fills the page width
