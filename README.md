@@ -97,6 +97,3 @@ When Ladder finds bugs in your specs, instructions, or tasks, please give the re
 
 Licensed under the **GNU Affero General Public License v3.0** (AGPL-3.0). Commercial use is allowed. If you distribute a modified version — or make it available to users over a network — you must release the complete corresponding source under the same license. See [LICENSE](./LICENSE).
 
-## Application information
-
-This repository also hosts the public privacy policy for the personal Google Workspace OAuth client operated by its owner: [privacy policy](https://gg-qandv.github.io/audit_ladder/privacy.html). The client is used by its owner only; it is not a public service.

@@ -14,7 +14,7 @@ Help a person or their agent understand when to apply Ladder, install it once fo
 6. Separate published instruction sizes (Lite 1,188; Full 1,302; Canon 1,924 reference tokens) from total audit cost. Show proportional static bars with zero baselines, numeric labels and units. Keep setup (731 reference tokens) separate. Explain input/context, evidence retrieval, generated output/retries and possible tool charges without assigning invented proportions. Let readers compare expected avoided consequences with additional cost; no measured universal ROI threshold is claimed.
 7. Explain recurring setup once and audits during work, including direct AGENTS.md/CLAUDE.md or workflow integration for configured projects.
 8. Keep full technical content accessible in native disclosure: L0–L11/evidence, the existing finding example, full/lite functionality matrix, exact metrics and estimation assumptions, graph selection using “use GitNexus or similar” and localized equivalents, approval/coverage/cost requirements, cloud indexing and source tracing. Graph analysis supplements behavior/contract tests.
-9. Link all files, the repository and Issues. Invite users to star the repository when useful and report confirmed findings, costs and negative results. Retain the application's OAuth description and accessible privacy-policy link.
+9. Link all files, the repository and Issues. Invite users to star the repository when useful and report confirmed findings, costs and negative results.
 
 ## Files
 
@@ -37,21 +37,20 @@ Help a person or their agent understand when to apply Ladder, install it once fo
 - Show how each graph operation maps to lite source tracing. Distinguish zero-token local computation, measured instruction size, newly retrieved input and total billed model usage.
 - Label running-token budgets as planning estimates, state the retrieval-volume assumptions and separate optional model-backed graph costs.
 
-
 ## Languages and static URLs
 
 - English is the default at `/audit_ladder/`; Ukrainian, Russian and Polish use `/audit_ladder/uk/`, `/audit_ladder/ru/` and `/audit_ladder/pl/`. The URL alone represents the selection. No cookies, localStorage, automatic redirects, external assets or analytics are introduced. A small inline clipboard enhancement may run only after an explicit copy-button click; the full content, theme controls, navigation, downloads and manual prompt selection work without JavaScript. Browser language does not change the root page. Direct navigation and browser back/forward work.
 - Every landing page offers English / Українська / Русский / Polski links with `lang`, `hreflang` and exactly one `aria-current="page"`. Localize both navigation accessible names. Keep visible keyboard focus and the skip link. Switching languages navigates to that landing root; preserving fragments is not required. The brand stays in the current locale.
-- Root language links use `./`, `./uk/`, `./ru/`, `./pl/`; nested pages use `../`, `../uk/`, `../ru/`, `../pl/` (self may use `./`). Root Markdown and privacy links use `./filename` on English and `../filename` in locales. Preserve project-prefix resolution, inline fragments, external HTTPS destinations and download attributes. Existing IDs and ARIA references stay unchanged.
+- Root language links use `./`, `./uk/`, `./ru/`, `./pl/`; nested pages use `../`, `../uk/`, `../ru/`, `../pl/` (self may use `./`). Root Markdown links use `./filename` on English and `../filename` in locales. Preserve project-prefix resolution, inline fragments, external HTTPS destinations and download attributes. Existing IDs and ARIA references stay unchanged.
 - Use UTF-8 and document languages `en`, `uk`, `ru`, `pl`; localize titles and meta descriptions. Each page has an absolute self canonical and reciprocal alternates for all four languages plus `x-default` at `https://gg-qandv.github.io/audit_ladder/`. Localized canonical/alternate destinations append `uk/`, `ru/` or `pl/`.
 
 ## Translation boundary
 
-The current English `index.html` is the translation source. Use the approved page order above and the presentation requirements below. Preserve the technical meaning and existing IDs/ARIA targets while reorganizing the content. Translate human-facing navigation, headings, examples, table captions/headers/cells/notes, actions, file descriptions, feedback, OAuth description, footer, skip text and accessible names. Keep the technical meaning of limitations, graph approval, measured values versus estimates, and all 12 steps / nine classes.
+The current English `index.html` is the translation source. Use the approved page order above and the presentation requirements below. Preserve the technical meaning and existing IDs/ARIA targets while reorganizing the content. Translate human-facing navigation, headings, examples, table captions/headers/cells/notes, actions, file descriptions, feedback, footer, skip text and accessible names. Keep the technical meaning of limitations, graph approval, measured values versus estimates, and all 12 steps / nine classes.
 
 Preserve brands, tool names, code identifiers, filenames, URLs and numerical values. Metric display strings (including example-estimate cells) and `data-file` / `data-metric` / `data-value` attributes remain exactly as in English. Preserve the English agent-rule code block, marked `lang="en"`. Explain in each locale that linked instructions/documents and the rule example remain English, downloads are not translated, and metric strings retain the original English format. Do not invent efficacy claims or statistics.
 
-Downloadable instructions, audit methodology, setup/runtime files and `scripts/context-sizes.cjs` are unchanged. Keep root `privacy.html` verbatim; localized links explicitly identify it as English. Its Home link returns to English by design. Translate the landing OAuth description faithfully without changing the application's claims or translating legal text.
+Downloadable instructions, audit methodology, setup/runtime files and `scripts/context-sizes.cjs` are unchanged. No privacy policy or OAuth application description is part of this project.
 
 ## Localization acceptance
 
@@ -65,7 +64,6 @@ Apply `audit-ladder-canon.md` for audit methodology; do not duplicate that metho
 - Preserve existing context counts as baseline claims; any new token measurement uses only the existing script, `js-tiktoken@1.0.21` and `o200k_base`. That script covers three instruction files, not the canon. Do not claim remeasurement without an actual run.
 - Review complete changed files, including untracked translations, for private data and unexpected external requests. Run `git diff --check`; retain only the intended landing/spec changes and README entry-point documentation if needed. Report commands, actual results, negative controls and unresolved checks. Local validation does not establish production verification. No commit, push or deployment is part of this localization task.
 
-
 ## Presentation and interaction
 
 - Use a light theme by default, drawing on the blog's gray-blue background, pale reading surfaces, dark type, violet links and teal evidence accents. Adapt its visual character to a compact landing page; “about 80%” is a design reference, not a measured similarity score.
@@ -73,15 +71,13 @@ Apply `audit-ladder-canon.md` for audit methodology; do not duplicate that metho
 - Use plain reading surfaces without decorative dot, diamond, lattice or other graphic background patterns. Distinguish blocks with surface color, spacing and fine borders.
 - Reflow the process vertically and use only forward arrows. Show exact token values as text alongside bars; never encode essential information by color alone. The total-cost ingredients have no quantitative lengths because their shares are unknown.
 - Keep a real labeled, read-only textarea for the localized quick-start prompt. With JavaScript, expose the Copy button and announce success only after clipboard resolution. On failure, select the text and show a manual-copy instruction. With JavaScript disabled, retain the textarea and all first-use instructions without a nonfunctional copy button.
-- Preserve visible focus, the skip link, native disclosure semantics, readable contrast and internal table scrolling. Validate both themes on all four languages at 320, 375, 768 and 1440 CSS pixels, with and without JavaScript as appropriate. Confirm no horizontal document overflow, no unexpected requests, correct canonical/alternate links and unchanged protected instruction/privacy/script bytes. Keep development logs and screenshots outside the checkout.
+- Preserve visible focus, the skip link, native disclosure semantics, readable contrast and internal table scrolling. Validate both themes on all four languages at 320, 375, 768 and 1440 CSS pixels, with and without JavaScript as appropriate. Confirm no horizontal document overflow, no unexpected requests, correct canonical/alternate links and unchanged protected instruction/script bytes. Keep development logs and screenshots outside the checkout.
 
-- Display `Ladder Audit` as the top brand and footer identity. Keep repository URLs consistent with the current repository. Present the OAuth application information as six concise localized list items, including an accessible privacy-policy link. Use compact typography and vertical spacing, with two columns on wider screens and one on mobile; preserve the substantive existing application/privacy claims and keep privacy.html verbatim.
-
-- Owner refinement: OAuth list text is exactly 8px with line-height 1.2, no list markers or indentation, and 2px row gaps. The heading remains separate.
+- Display `Ladder Audit` as the top brand and footer identity. Keep repository URLs consistent with the current repository. Use compact typography and vertical spacing.
 
 - Place the feedback/star invitation immediately before the technical-details disclosure, ahead of the file list.
 
 ## License
 
 - The repository ships `LICENSE` with the GNU Affero General Public License v3.0 (AGPL-3.0). Commercial use is permitted; distribution or network use of modified versions requires releasing the complete corresponding source under the same license.
-- Every landing footer links the license from the repository; `privacy.html` links it as well. `LICENSE` is legal text and is never translated.
+- Every landing footer links the license from the repository. `LICENSE` is legal text and is never translated.
