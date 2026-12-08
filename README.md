@@ -1,5 +1,7 @@
 # Ladder audit
 
+![Ladder audit — a 12-step specification check: the L0–L11 ladder, 9 bug classes, an evidence gate](./banner-ladder.jpg)
+
 Ladder is an evidence-backed mini-audit for multi-step specifications, instructions, agent/worker tasks, code changes and workflows. It helps find mistakes before an artifact is handed off or its instructions are executed. Apply `audit-ladder.md` after drafting a spec or worker task, and before executing a multi-step change.
 
 The audit covers L0–L11, from goals and preconditions through tests and whole-path reasoning. It checks logic, missing requirements, unintended dependencies, contracts, hangs, state/environment, silent failures, false check verdicts and publication leaks. A pass requires evidence for each applicable check.
@@ -93,12 +95,18 @@ Graph analysis helps trace dependencies. It cannot prove logic, contracts or ter
 
 | File | Size | Purpose |
 |---|---|---|
-| `og-ladder.png` | 1200x630 (1.91:1) | Open Graph / Twitter card preview used by the landing pages |
-| `banner-ladder.jpg` | 1920x1080 (16:9) | Wide banner for LinkedIn posts, talks and repository headers |
+| `banner-ladder.jpg` | 1920x1080 (16:9) | README hero and wide banner for LinkedIn posts, talks and repo headers |
+| `og-ladder.png` | 1200x630 (1.91:1) | Open Graph / Twitter card preview; also the GitHub social preview |
+
+The README shows the banner (`banner-ladder.jpg`) at the top: 16:9 fills the page width
+and stays sharp when GitHub scales it down.
 
 Every landing page (`index.html`, `uk/`, `ru/`, `pl/`) declares `og:image` and
 `twitter:image` pointing at `https://gg-qandv.github.io/audit_ladder/og-ladder.png`.
-The banner is a standalone asset for social posts and is not embedded in the pages.
+Use the 1200x630 file wherever the platform draws a link card — 1.91:1 is what
+messengers and social networks crop to, so a 16:9 banner loses its edges there.
+The OG image is also uploaded as the repository social preview
+(Settings -> General -> Social preview).
 
 ## Feedback
 
