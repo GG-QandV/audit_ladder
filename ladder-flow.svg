@@ -79,7 +79,7 @@
       <text x="750" y="350" text-anchor="middle">evidence gap</text>
       <text x="392" y="718" text-anchor="end">yes</text>
       <text x="552" y="808">no — or iteration limit</text>
-      <text x="688" y="204" font-size="10.5">data or capability provided</text>
+      <text x="800" y="204" text-anchor="middle" font-size="10.5">data or capability provided</text>
     </g>
 
     <!-- legend -->
