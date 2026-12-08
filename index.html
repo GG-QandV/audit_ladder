@@ -18,6 +18,8 @@ a{color:var(--accent);text-underline-offset:.2em}a:hover{text-decoration-thickne
 @media(max-width:900px){.hero{gap:28px}.use-grid{grid-template-columns:1fr}.use-grid .panel{display:grid;grid-template-columns:30px 1fr;gap:0 12px}.use-grid .number{grid-row:span 2;margin-bottom:0}.quick-layout{grid-template-columns:1fr}.prompt textarea{min-height:190px}}
 @media(max-width:700px){.wrap{padding:0 20px}.hero{padding:36px 0;grid-template-columns:1fr;gap:28px}.hero h1{font-size:clamp(2.2rem,8vw,3rem)}header{gap:14px;padding:20px 0}.theme{flex-basis:100%}.theme label{min-height:44px}.case-grid,.cost-layout,.columns{grid-template-columns:1fr;gap:20px}.panel,.example,.feedback{padding:22px}.content{padding:34px 0}.files{grid-template-columns:1fr}.languages{gap:8px 20px}.languages a{min-height:36px;display:inline-flex;align-items:center}.section-head{margin-bottom:20px}.flow ol{gap:0}.actions .button{max-width:100%}.prompt textarea{min-height:280px}.theme legend{margin-right:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media(forced-colors:active){.panel,.example,.feedback{background-image:none}.bar-fill{background:CanvasText}.bar-track{border:1px solid CanvasText}}
+
+.site-limitations{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.875rem;line-height:1.55}.site-limitations h2{color:var(--ink);font-size:1rem;line-height:1.4;letter-spacing:normal;margin:0 0 8px}.site-limitations p{margin:0}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ladder Audit">
@@ -144,6 +146,7 @@ and affected scope. Report evidence, fixes and limitations.</code></pre>
 </ul>
 </section>
 </main>
+<aside class="site-limitations" id="limitations" aria-labelledby="limitations-title"><h2 id="limitations-title">Limitations and responsibility</h2><p>Ladder helps identify errors but does not guarantee a complete review or a correct outcome. The audit is limited by the available sources, tools and model capabilities. Users decide whether to execute a task and how to use its results. See <a href="https://github.com/GG-QandV/audit_ladder/blob/main/LICENSE">LICENSE</a> for warranty and liability terms.</p></aside>
 <footer><span>Ladder Audit</span><a href="https://github.com/GG-QandV/audit_ladder">View repository</a><a href="https://github.com/GG-QandV/audit_ladder/blob/main/LICENSE">AGPL-3.0</a></footer>
 </div>
 <script>
