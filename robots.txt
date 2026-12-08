@@ -1,5 +1,8 @@
-# Project copy. Crawlers use https://gg-qandv.github.io/robots.txt at the host root.
-# See docs/crawler-discovery.md for the required host-level setup.
+# Project robots copy (documentary, not the effective policy).
+# Effective robots rules are read by crawlers from the origin root:
+# https://gg-qandv.github.io/robots.txt
+# See docs/crawler-discovery.md for details.
+#
 User-agent: *
 Allow: /
 
