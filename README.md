@@ -8,6 +8,12 @@ The audit covers L0–L11, from goals and preconditions through tests and whole-
 
 [Website](https://gg-qandv.github.io/audit_ladder/) · [Feedback and bug reports](https://github.com/GG-QandV/audit_ladder/issues)
 
+## Decision flow
+
+![Ladder audit decision flow: a pass with recorded evidence goes to handoff, findings loop through revision and recheck, an evidence gap returns to the task owner](./ladder-flow.svg)
+
+Three outcomes, not two. A pass requires evidence for every applicable check, so "nothing found" on its own does not authorize a handoff. Findings go back through revision and a recheck of the whole affected scope — a fix can break a neighbouring item — and the loop stops at a fixed iteration limit instead of spinning. When the audit lacks data or capability, it returns to the task owner and then resumes; it does not quietly degrade into a partial pass. Every handoff carries the list of checks that stayed unverified.
+
 ## Files
 
 | File | Purpose |
@@ -97,6 +103,7 @@ Graph analysis helps trace dependencies. It cannot prove logic, contracts or ter
 |---|---|---|
 | `banner-ladder.jpg` | 1920x1080 (16:9) | README hero and wide banner for LinkedIn posts, talks and repo headers |
 | `og-ladder.png` | 1200x630 (1.91:1) | Open Graph / Twitter card preview; also the GitHub social preview |
+| `ladder-flow.svg` | vector, 1080x960 | Decision flow rendered in this README; scales without blur |
 
 The README shows the banner (`banner-ladder.jpg`) at the top: 16:9 fills the page width
 and stays sharp when GitHub scales it down.
