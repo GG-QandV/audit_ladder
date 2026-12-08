@@ -89,6 +89,17 @@ For example, a worker instruction may omit what happens when its input is empty.
 
 Graph analysis helps trace dependencies. It cannot prove logic, contracts or termination. Search can miss dynamic references too. Tests and safe negative controls supply evidence for their specific bug classes. Document-only audits must identify execution checks that remain unverified. Ladder provides a checking method, with results limited by the evidence and tools available.
 
+## Media
+
+| File | Size | Purpose |
+|---|---|---|
+| `og-ladder.png` | 1200x630 (1.91:1) | Open Graph / Twitter card preview used by the landing pages |
+| `banner-ladder.jpg` | 1920x1080 (16:9) | Wide banner for LinkedIn posts, talks and repository headers |
+
+Every landing page (`index.html`, `uk/`, `ru/`, `pl/`) declares `og:image` and
+`twitter:image` pointing at `https://gg-qandv.github.io/audit_ladder/og-ladder.png`.
+The banner is a standalone asset for social posts and is not embedded in the pages.
+
 ## Feedback
 
 When Ladder finds bugs in your specs, instructions, or tasks, please give the repository a star on GitHub. I’d also appreciate your comments, suggestions, and reports of any errors you find. [Open an issue](https://github.com/GG-QandV/audit_ladder/issues).
