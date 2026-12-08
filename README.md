@@ -1,10 +1,10 @@
-# opencode-mcp · Ladder audit
+# Ladder audit
 
 Ladder is an evidence-backed mini-audit for multi-step specifications, instructions, agent/worker tasks, code changes and workflows. It helps find mistakes before an artifact is handed off or its instructions are executed. Apply `audit-ladder.md` after drafting a spec or worker task, and before executing a multi-step change.
 
 The audit covers L0–L11, from goals and preconditions through tests and whole-path reasoning. It checks logic, missing requirements, unintended dependencies, contracts, hangs, state/environment, silent failures, false check verdicts and publication leaks. A pass requires evidence for each applicable check.
 
-[Website](https://gg-qandv.github.io/opencode-mcp/) · [Feedback and bug reports](https://github.com/GG-QandV/opencode-mcp/issues)
+[Website](https://gg-qandv.github.io/audit_ladder/) · [Feedback and bug reports](https://github.com/GG-QandV/audit_ladder/issues)
 
 ## Files
 
@@ -91,8 +91,12 @@ Graph analysis helps trace dependencies. It cannot prove logic, contracts or ter
 
 ## Feedback
 
-When Ladder finds bugs in your specs, instructions, or tasks, please give the repository a star on GitHub. I’d also appreciate your comments, suggestions, and reports of any errors you find. [Open an issue](https://github.com/GG-QandV/opencode-mcp/issues).
+When Ladder finds bugs in your specs, instructions, or tasks, please give the repository a star on GitHub. I’d also appreciate your comments, suggestions, and reports of any errors you find. [Open an issue](https://github.com/GG-QandV/audit_ladder/issues).
+
+## License
+
+Licensed under the **GNU Affero General Public License v3.0** (AGPL-3.0). Commercial use is allowed. If you distribute a modified version — or make it available to users over a network — you must release the complete corresponding source under the same license. See [LICENSE](./LICENSE).
 
 ## Application information
 
-This repository also hosts the public homepage and privacy policy for opencode-mcp, a personal Google Workspace OAuth client operated by its owner. Application details are on the [homepage](https://gg-qandv.github.io/opencode-mcp/) and in the [privacy policy](https://gg-qandv.github.io/opencode-mcp/privacy.html).
+This repository also hosts the public privacy policy for the personal Google Workspace OAuth client operated by its owner: [privacy policy](https://gg-qandv.github.io/audit_ladder/privacy.html). The client is used by its owner only; it is not a public service.

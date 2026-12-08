@@ -8,15 +8,15 @@ The audit led to a revised task document. That document made URL behavior, trans
 
 ## Reproducible example: a relative download link
 
-At the inspected baseline, the root landing contains `href="./audit-ladder.md"`. The file is at `/opencode-mcp/audit-ladder.md`.
+At the inspected baseline, the root landing contains `href="./audit-ladder.md"`. The file is at `/audit_ladder/audit-ladder.md`.
 
-- From `/opencode-mcp/`, `./audit-ladder.md` resolves to the intended file.
-- From `/opencode-mcp/uk/`, the same link resolves to `/opencode-mcp/uk/audit-ladder.md`.
+- From `/audit_ladder/`, `./audit-ladder.md` resolves to the intended file.
+- From `/audit_ladder/uk/`, the same link resolves to `/audit_ladder/uk/audit-ladder.md`.
 - A nested page needs `../audit-ladder.md` to reach the original root file.
 
 A literal copy of the root page can therefore preserve the link text while changing its destination. This is a counterexample to the original instruction's underspecified promise to keep links working. It is not evidence that the defective copy was ever deployed.
 
-Inspected source snapshot: [index.html at 78f8ba2](https://github.com/GG-QandV/opencode-mcp/blob/78f8ba28a53b8a83983e09288e256796151580fb/index.html).
+Inspected source snapshot: [index.html at 78f8ba2](https://github.com/GG-QandV/audit_ladder/blob/78f8ba28a53b8a83983e09288e256796151580fb/index.html).
 
 ## Six recorded finding groups
 
