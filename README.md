@@ -119,6 +119,10 @@ The OG image is also uploaded as the repository social preview
 
 When Ladder finds bugs in your specs, instructions, or tasks, please give the repository a star on GitHub. I’d also appreciate your comments, suggestions, and reports of any errors you find. [Open an issue](https://github.com/GG-QandV/audit_ladder/issues).
 
+## Privacy (analytics)
+
+Page views and file-download events are counted with [GoatCounter](https://www.goatcounter.com/) (EU-hosted, no cookies, no personal data stored; data lives in the GoatCounter account). During the migration window Umami Cloud runs in parallel; afterwards it is removed.
+
 ## License
 
 Licensed under the **GNU Affero General Public License v3.0** (AGPL-3.0). Commercial use is allowed. If you distribute a modified version — or make it available to users over a network — you must release the complete corresponding source under the same license. See [LICENSE](./LICENSE).
